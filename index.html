@@ -800,6 +800,171 @@
       accent-color: var(--ink-rust);
     }
 
+    /* Interactive Bay Map (Page 2) */
+    .bay-map-box {
+      border: 1.5px solid var(--ink-line);
+      background: #f3e8d2;
+      padding: 10px;
+    }
+
+    .bay-pin {
+      cursor: pointer;
+    }
+
+    .bay-pin circle.pin-bg {
+      fill: #f7ecd9;
+      stroke: var(--ink-dark);
+      stroke-width: 2;
+      transition: transform 0.15s ease;
+    }
+
+    .bay-pin.active circle.pin-bg {
+      fill: var(--ink-rust);
+      stroke: #fff6e8;
+      stroke-width: 2.2;
+    }
+
+    .bay-pin text.pin-num {
+      fill: var(--ink-dark);
+      font-size: 10px;
+      font-weight: 900;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+
+    .bay-pin.active text.pin-num {
+      fill: #fff6e8;
+    }
+
+    .pin-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pin-pill {
+      border: 1.2px solid var(--ink-line);
+      background: rgba(255, 249, 236, 0.78);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 11.4px;
+      font-weight: 800;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+
+    .pin-pill.active {
+      background: var(--ink-rust);
+      border-color: var(--ink-rust);
+      color: #fff6e8;
+    }
+
+    .pin-detail-card {
+      margin-top: 8px;
+      border: 1.4px solid var(--ink-teal);
+      background: rgba(29, 92, 90, 0.08);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Budget Donut & Instant Converter (Page 4) */
+    .donut-calc-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .donut-calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.2px;
+      min-width: 170px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed rgba(58, 40, 27, 0.25);
+      padding-bottom: 4px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      display: inline-block;
+      margin-right: 6px;
+      border: 1px solid var(--ink-dark);
+      vertical-align: middle;
+    }
+
+    .calc-box {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 420px) {
+      .calc-inputs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+
+    .calc-field input {
+      width: 100%;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-dark);
+      background: rgba(255, 250, 240, 0.9);
+      border: 1.4px solid var(--ink-line);
+    }
+
+    /* Photo Guide Grid (Page 5) */
+    .photo-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 9px;
+    }
+
     /* Budget Page */
     .budget-banner {
       border: 1.6px solid var(--ink-dark);
@@ -1268,6 +1433,169 @@
           </div>
         </div>
 
+        <!-- Feature #1: Interactive Ine Bay Crescent Vintage Map SVG -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>04. 이네만(伊根湾) C자형 건축 스팟 인터랙티브 지도</h2>
+            <span class="tag-teal">오프라인 작동 · 핀 선택 시 해설 표시</span>
+          </div>
+          <div class="two-col-desktop">
+            <div class="bay-map-box">
+              <div class="blueprint-title">스팟 번호(①~⑥)를 눌러 만곡 지형 속 위치와 도보 시간을 확인하세요</div>
+              <svg viewBox="0 0 380 238" width="100%" role="img" aria-label="이네만 C자형 해안선 및 6대 건축 스팟 위치 지도">
+                <rect x="0" y="0" width="380" height="238" fill="#efe2ca"/>
+                <!-- Bay Water & Outer Wakasa Bay -->
+                <path d="M98 238 C76 196, 68 152, 86 106 C106 60, 152 48, 200 50 C252 52, 290 88, 304 146 C314 190, 294 222, 276 238 Z" fill="#1d5c5a" opacity="0.24"/>
+                <path d="M98 238 C76 196, 68 152, 86 106 C106 60, 152 48, 200 50 C252 52, 290 88, 304 146 C314 190, 294 222, 276 238" fill="none" stroke="#1d5c5a" stroke-width="2"/>
+                <!-- Coastal Route Arc -->
+                <path d="M62 214 C56 172, 54 132, 74 92 C98 46, 146 32, 202 34 C260 36, 304 78, 318 144 C324 176, 314 202, 302 222" fill="none" stroke="#8c2f1d" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <!-- Hill Contours -->
+                <path d="M16 74 Q 44 40 94 22" fill="none" stroke="#bfa380" stroke-width="1.2"/>
+                <path d="M276 20 Q 332 42 362 94" fill="none" stroke="#bfa380" stroke-width="1.2"/>
+                <!-- Aoshima Island -->
+                <ellipse cx="192" cy="196" rx="34" ry="16" fill="#708264" stroke="#23170f" stroke-width="1.3"/>
+                <text x="192" y="199" text-anchor="middle" font-size="9.5" fill="#fff7ea" font-weight="800">아오시마(青島) 방파제</text>
+                <!-- Bay Compass & Label -->
+                <text x="192" y="128" text-anchor="middle" font-size="11.5" fill="#1d5c5a" font-weight="900">이네만 내만 (약 5km 만곡)</text>
+                <text x="192" y="143" text-anchor="middle" font-size="8.8" fill="#1d5c5a" font-weight="700">230여 채 후나야 연속 배치 · 외해 파랑 차단</text>
+                <text x="344" y="28" text-anchor="middle" font-size="10" fill="#5c4331" font-weight="800">N ↑</text>
+
+                <!-- 6 Interactive Pins -->
+                <g class="bay-pin active" data-spot="0" onclick="selectBaySpot(0)">
+                  <circle class="pin-bg" cx="72" cy="194" r="12"/>
+                  <text class="pin-num" x="72" y="194">1</text>
+                  <text x="72" y="216" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">히데 선착장</text>
+                </g>
+                <g class="bay-pin" data-spot="1" onclick="selectBaySpot(1)">
+                  <circle class="pin-bg" cx="68" cy="134" r="12"/>
+                  <text class="pin-num" x="68" y="134">2</text>
+                  <text x="33" y="137" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">이네공원</text>
+                </g>
+                <g class="bay-pin" data-spot="2" onclick="selectBaySpot(2)">
+                  <circle class="pin-bg" cx="102" cy="76" r="12"/>
+                  <text class="pin-num" x="102" y="76">3</text>
+                  <text x="72" y="61" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">무카이 주조</text>
+                </g>
+                <g class="bay-pin" data-spot="3" onclick="selectBaySpot(3)">
+                  <circle class="pin-bg" cx="182" cy="34" r="12"/>
+                  <text class="pin-num" x="182" y="34">4</text>
+                  <text x="182" y="16" text-anchor="middle" font-size="8.5" fill="#8c2f1d" font-weight="800">미치노에키 전망대</text>
+                </g>
+                <g class="bay-pin" data-spot="4" onclick="selectBaySpot(4)">
+                  <circle class="pin-bg" cx="266" cy="74" r="12"/>
+                  <text class="pin-num" x="266" y="74">5</text>
+                  <text x="314" y="66" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">INE CAFE·비요리</text>
+                </g>
+                <g class="bay-pin" data-spot="5" onclick="selectBaySpot(5)">
+                  <circle class="pin-bg" cx="310" cy="154" r="12"/>
+                  <text class="pin-num" x="310" y="154">6</text>
+                  <text x="342" y="172" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">다테이시</text>
+                </g>
+              </svg>
+              <div class="pin-pills" aria-label="지도 스팟 선택">
+                <button type="button" class="pin-pill active" data-spot="0" onclick="selectBaySpot(0)">① 히데 유람선</button>
+                <button type="button" class="pin-pill" data-spot="1" onclick="selectBaySpot(1)">② 이네 정류장·공원</button>
+                <button type="button" class="pin-pill" data-spot="2" onclick="selectBaySpot(2)">③ 무카이 주조</button>
+                <button type="button" class="pin-pill" data-spot="3" onclick="selectBaySpot(3)">④ 전망대</button>
+                <button type="button" class="pin-pill" data-spot="4" onclick="selectBaySpot(4)">⑤ INE CAFE·비요리</button>
+                <button type="button" class="pin-pill" data-spot="5" onclick="selectBaySpot(5)">⑥ 다테이시 동안</button>
+              </div>
+            </div>
+
+            <div class="pin-detail-card" id="baySpotDetail">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                <strong id="spotTitle" style="font-size:14.5px;color:var(--ink-dark);">① 히데 선착장 (이네만 유람선 · 日出)</strong>
+                <span class="tag-sepia" id="spotDist">남서 입구 · 정류장 도보 20분</span>
+              </div>
+              <p id="spotDesc" style="font-size:12.5px;color:var(--ink-body);line-height:1.58;">
+                이네만 남서쪽 진입부에 위치한 유람선 발착지(매시 정각·30분 운항, 약 25분 소요)입니다. 바다 정면에서 아오시마 섬과 후나야 1층 배 차고 개구부 전체를 관측하는 출발점입니다.
+              </p>
+              <div id="spotFocus" style="font-size:11.8px;color:var(--ink-teal);font-weight:700;">
+                🔍 건축 포인트: 해상 정면 아치형 보트 차고 열과 해수면 밀착 석축 기초 확인
+              </div>
+              <div class="btn-row">
+                <a id="spotMapLink" class="btn-ink" href="https://www.google.com/maps/search/?api=1&query=Ine+Bay+Sightseeing+Boat+Hide" target="_blank" rel="noopener">📍 선택 스팟 구글 맵 열기</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature #2: Architectural Comparison SVG (Kyomachiya vs Funaya) -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>05. 건축 유형 비교 도면 — 교토 「교마치야」 vs 이네초 「후나야」</h2>
+            <span class="tag-sepia">도심 상가 vs 어촌 수상가옥</span>
+          </div>
+          <div class="blueprint-box">
+            <div class="blueprint-title">내륙 도심 목조 가옥과 해안 수상 목조 가옥의 공간 구성 비교 모식도</div>
+            <svg viewBox="0 0 640 218" width="100%" role="img" aria-label="교토 교마치야와 이네초 후나야 평면 단면 비교">
+              <rect x="0" y="0" width="640" height="218" fill="#efe2ca"/>
+              <!-- Divider -->
+              <line x1="320" y1="10" x2="320" y2="208" stroke="#3a281b" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+              <!-- LEFT: Kyomachiya -->
+              <text x="160" y="24" text-anchor="middle" font-size="11.5" fill="#8c2f1d" font-weight="900">[A] 교토 도심 · 교마치야(京町家)</text>
+              <text x="160" y="38" text-anchor="middle" font-size="9" fill="#5c4331" font-weight="700">좁은 도로 접면 + 깊은 안마당(수평 직렬 구조)</text>
+              <!-- Street on Left -->
+              <rect x="18" y="64" width="28" height="106" fill="#cbb392" stroke="#3a281b" stroke-width="1.1"/>
+              <text x="32" y="116" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">도심</text>
+              <text x="32" y="128" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">도로</text>
+              <!-- Mise (Shop Front) -->
+              <rect x="46" y="76" width="66" height="94" fill="#dfbe92" stroke="#23170f" stroke-width="1.4"/>
+              <polygon points="44,76 79,54 114,76" fill="#4f3727"/>
+              <text x="79" y="114" text-anchor="middle" font-size="9.5" fill="#23170f" font-weight="800">미세(점포)</text>
+              <text x="79" y="129" text-anchor="middle" font-size="8" fill="#5c4331">격자 상업실</text>
+              <!-- Tsuboniwa (Courtyard Lightwell) -->
+              <rect x="112" y="96" width="54" height="74" fill="#f7f1e3" stroke="#1d5c5a" stroke-width="1.3" stroke-dasharray="3,2"/>
+              <text x="139" y="124" text-anchor="middle" font-size="9" fill="#1d5c5a" font-weight="900">쓰보니와</text>
+              <text x="139" y="137" text-anchor="middle" font-size="7.8" fill="#1d5c5a">(안마당 중정)</text>
+              <line x1="139" y1="62" x2="139" y2="92" stroke="#1d5c5a" stroke-width="1.5" stroke-dasharray="2,2"/>
+              <text x="139" y="56" text-anchor="middle" font-size="8" fill="#1d5c5a" font-weight="800">↓ 자연 채광·환기</text>
+              <!-- Oku (Rear Living) -->
+              <rect x="166" y="76" width="76" height="94" fill="#d7b180" stroke="#23170f" stroke-width="1.4"/>
+              <polygon points="164,76 204,54 244,76" fill="#4f3727"/>
+              <text x="204" y="114" text-anchor="middle" font-size="9.5" fill="#23170f" font-weight="800">오쿠(거주)</text>
+              <text x="204" y="129" text-anchor="middle" font-size="8" fill="#5c4331">다다미 안채</text>
+              <!-- Kura (Warehouse) -->
+              <rect x="246" y="88" width="52" height="82" fill="#c79e6e" stroke="#23170f" stroke-width="1.2"/>
+              <text x="272" y="124" text-anchor="middle" font-size="8.5" fill="#23170f" font-weight="800">구라</text>
+              <text x="272" y="137" text-anchor="middle" font-size="7.5" fill="#3a281b">창고</text>
+              <text x="160" y="196" text-anchor="middle" font-size="8.6" fill="#3a281b" font-weight="700">특징: 한 필지 안에 수평 직렬 연결 · 중정으로 깊은 내부 채광</text>
+
+              <!-- RIGHT: Ine Funaya -->
+              <text x="480" y="24" text-anchor="middle" font-size="11.5" fill="#1d5c5a" font-weight="900">[B] 이네초 어촌 · 후나야(舟屋)</text>
+              <text x="480" y="38" text-anchor="middle" font-size="9" fill="#5c4331" font-weight="700">마을 길 건너 본가 + 바다 위 수직 분리(이원 구조)</text>
+              <!-- Omoya (Main House Landside) -->
+              <rect x="336" y="76" width="76" height="94" fill="#dfbe92" stroke="#23170f" stroke-width="1.4"/>
+              <polygon points="334,76 374,54 414,76" fill="#4f3727"/>
+              <text x="374" y="114" text-anchor="middle" font-size="9.5" fill="#23170f" font-weight="800">오모야(본가)</text>
+              <text x="374" y="129" text-anchor="middle" font-size="8" fill="#5c4331">주 생활 · 취사</text>
+              <!-- Village Road -->
+              <rect x="412" y="64" width="38" height="106" fill="#cbb392" stroke="#3a281b" stroke-width="1.1"/>
+              <text x="431" y="116" text-anchor="middle" font-size="8.5" fill="#8c2f1d" font-weight="900">마을</text>
+              <text x="431" y="128" text-anchor="middle" font-size="8.5" fill="#8c2f1d" font-weight="900">도로</text>
+              <!-- Funaya 2-story Building -->
+              <polygon points="448,72 504,48 560,72" fill="#4f3727"/>
+              <rect x="450" y="72" width="108" height="46" fill="#dfbe92" stroke="#23170f" stroke-width="1.4"/>
+              <text x="504" y="93" text-anchor="middle" font-size="9" fill="#23170f" font-weight="800">2F: 다다미 · 건조</text>
+              <text x="504" y="106" text-anchor="middle" font-size="7.8" fill="#5c4331">해풍 맞통풍 격자</text>
+              <rect x="450" y="118" width="108" height="52" fill="#caa679" stroke="#23170f" stroke-width="1.4"/>
+              <text x="504" y="140" text-anchor="middle" font-size="9" fill="#23170f" font-weight="800">1F: 선착장(배 차고)</text>
+              <text x="504" y="154" text-anchor="middle" font-size="7.8" fill="#3a281b">석축 슬립웨이 직결</text>
+              <!-- Sea Bay -->
+              <path d="M558 136 Q 590 130 626 136 L 626 170 L 558 170 Z" fill="#1d5c5a" opacity="0.34"/>
+              <path d="M558 136 Q 590 130 626 136" fill="none" stroke="#1d5c5a" stroke-width="1.6"/>
+              <text x="592" y="156" text-anchor="middle" font-size="9.5" fill="#1d5c5a" font-weight="900">이네만(바다)</text>
+              <text x="480" y="196" text-anchor="middle" font-size="8.6" fill="#1d5c5a" font-weight="700">특징: 도로를 건너 본가/선착장 이원 분리 · 수면 직접 출항</text>
+            </svg>
+          </div>
+          <div class="route-overview">
+            <div class="route-node"><strong>접도 · 배치 방식</strong>교마치야: 좁은 도로 전면 1필지<br/>후나야: 도로 양측 이원 + 수면 정면</div>
+            <div class="route-node"><strong>채광 · 통풍 기법</strong>교마치야: 안마당(쓰보니와) 굴뚝 효과<br/>후나야: 전후 해풍 관통(격자창·개방형 1F)</div>
+            <div class="route-node"><strong>생업 · 주거 분리</strong>교마치야: 전면 가게(1F) / 후면 안채<br/>후나야: 하층 배 차고(1F) / 상층(2F)·본가</div>
+          </div>
+        </article>
+
         <div class="page-turn-bar">
           <button type="button" class="turn-btn prev" onclick="prevPage()">← ① 표지(리플릿 메인)로</button>
           <button type="button" class="turn-btn" onclick="nextPage()">다음: ③ 4박 5일 상세 탐방 타임라인 →</button>
@@ -1685,6 +2013,56 @@
             <div style="width:13.3%;background:#8c2f1d;" title="답사비 180,000원 (13.3%)"></div>
           </div>
 
+          <!-- Feature #3: SVG Donut Chart + Instant Offline JPY/KRW Converter -->
+          <div class="donut-calc-grid">
+            <div class="blueprint-box">
+              <div class="blueprint-title">항목별 예산 배분 비중 (원형 차트 · 1,350,000원 기준)</div>
+              <div class="donut-wrap">
+                <svg viewBox="0 0 200 200" width="156" height="156" role="img" aria-label="예산 4대 항목 원형 도넛 차트">
+                  <circle cx="100" cy="100" r="68" fill="none" stroke="#e4d2b6" stroke-width="28"/>
+                  <g transform="rotate(-90 100 100)">
+                    <circle cx="100" cy="100" r="68" fill="none" stroke="#1d5c5a" stroke-width="28" stroke-dasharray="152.10 427.26" stroke-dashoffset="0"/>
+                    <circle cx="100" cy="100" r="68" fill="none" stroke="#8c5a2b" stroke-width="28" stroke-dasharray="132.88 427.26" stroke-dashoffset="-152.10"/>
+                    <circle cx="100" cy="100" r="68" fill="none" stroke="#4a6b4e" stroke-width="28" stroke-dasharray="85.45 427.26" stroke-dashoffset="-284.98"/>
+                    <circle cx="100" cy="100" r="68" fill="none" stroke="#8c2f1d" stroke-width="28" stroke-dasharray="56.83 427.26" stroke-dashoffset="-370.43"/>
+                  </g>
+                  <text x="100" y="94" text-anchor="middle" font-size="11" fill="#5c4331" font-weight="800">4박 5일 합계</text>
+                  <text x="100" y="114" text-anchor="middle" font-size="14" fill="#23170f" font-weight="900">135만 원</text>
+                </svg>
+                <div class="donut-legend">
+                  <div class="legend-item"><span><span class="legend-dot" style="background:#1d5c5a;"></span>교통비</span><b>480,000원 (35.6%)</b></div>
+                  <div class="legend-item"><span><span class="legend-dot" style="background:#8c5a2b;"></span>숙박비</span><b>420,000원 (31.1%)</b></div>
+                  <div class="legend-item"><span><span class="legend-dot" style="background:#4a6b4e;"></span>식비</span><b>270,000원 (20.0%)</b></div>
+                  <div class="legend-item"><span><span class="legend-dot" style="background:#8c2f1d;"></span>답사비</span><b>180,000원 (13.3%)</b></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="blueprint-box calc-box">
+              <div class="blueprint-title">💴 현지 즉석 엔화(JPY) ↔ 원화(KRW) 환산 계산기</div>
+              <div class="calc-field">
+                <label for="ratePer100">기준 환율 (100엔당 원화 · 직접 수정 가능)</label>
+                <input type="number" id="ratePer100" value="900" min="500" max="1500" step="10" oninput="saveRate(); convertJpy()" />
+              </div>
+              <div class="calc-inputs">
+                <div class="calc-field">
+                  <label for="calcJpy">일본 엔화 (JPY ¥)</label>
+                  <input type="number" id="calcJpy" value="1200" min="0" oninput="convertJpy()" />
+                </div>
+                <div class="calc-field">
+                  <label for="calcKrw">한국 원화 (KRW ₩)</label>
+                  <input type="number" id="calcKrw" value="10800" min="0" oninput="convertKrw()" />
+                </div>
+              </div>
+              <div class="pin-pills" style="margin-top:2px;">
+                <button type="button" class="pin-pill" onclick="setPresetJpy(400)">¥400 버스/입장</button>
+                <button type="button" class="pin-pill" onclick="setPresetJpy(1200)">¥1,200 유람선</button>
+                <button type="button" class="pin-pill" onclick="setPresetJpy(2800)">¥2,800 식사</button>
+                <button type="button" class="pin-pill" onclick="setPresetJpy(10000)">¥10,000 숙박</button>
+              </div>
+            </div>
+          </div>
+
           <div style="overflow-x:auto;">
             <table class="budget-table">
               <thead>
@@ -1918,6 +2296,50 @@
           </div>
         </div>
 
+        <!-- Feature #4A: Time-of-Day Photography & Sketch Guide -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>📷 시간대 · 날씨별 건축 촬영 &amp; 스케치 가이드</h2>
+            <span class="tag-teal">순광/역광 타이밍 요약</span>
+          </div>
+          <div class="photo-guide-grid">
+            <div class="arch-card">
+              <h3>☀️ 오전 순광 (08:30 ~ 11:00)</h3>
+              <p>해가 동남쪽에서 떠 <b>이네우라 서안(무카이 주조·히라타) 파사드와 1층 목조 기둥</b>에 정면 빛이 고르게 듭니다. 히데 선착장 오전 유람선 촬영의 최적 시간대입니다.</p>
+            </div>
+            <div class="arch-card teal">
+              <h3>🏔️ 정오 전후 (11:30 ~ 14:30)</h3>
+              <p>태양 고도가 높아 골목 그림자가 적어지므로 <b>미치노에키 전망대 고지대 부감 샷</b>이나 지붕 용마루 패턴·아오시마 섬 전체 배치 기록에 유리합니다.</p>
+            </div>
+            <div class="arch-card olive">
+              <h3>🌅 일몰·매직아워 (16:30 ~ 18:15)</h3>
+              <p>이네우라 공원 및 동안(다테이시)에서 바라보면 <b>수면 위 황금빛 반사와 후나야 격자창(고시) 실내 조명</b>이 동시에 어우러져 가장 밀도 있는 야경 장면을 얻을 수 있습니다.</p>
+            </div>
+            <div class="arch-card">
+              <h3>🌧️ 흐린 날 · 비 오는 날</h3>
+              <p>바다 물결이 잠잠하고 젖은 기와지붕과 석축 색감이 깊어져 <b>건축 재료·텍스처(나무·돌·기와) 기록과 실내 리노베이션 카페 답사</b>에 오히려 적합합니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Feature #4B: Pre-departure & Field Packing Checklist (Saved to localStorage) -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>🎒 출발 전 · 현지 답사 필수 준비물 체크리스트 (자동 저장)</h2>
+            <span class="tag-sepia" id="packScore">0 / 8 완료</span>
+          </div>
+          <div class="survey-check pack-check">
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 엔화 현금 30,000~35,000엔 (1,000엔·동전 소액권 위주)</label>
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 미끄럼 방지·방수 워킹화 (젖은 석축·경사로 대비)</label>
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 방풍 윈드브레이커 (유람선 데크·겨울/봄 바닷바람 대비)</label>
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 대용량 보조배터리 &amp; 충전 케이블</label>
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 일본 eSIM·유심 + 오프라인 지도/버스 시간표 캡처</label>
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 건축 스케치북 · 필기구 · 소형 줄자(공개 가옥 실측용)</label>
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 접이식 우산 및 카메라/노트 방수 파우치</label>
+            <label class="check-item"><input type="checkbox" onchange="updatePacking()" /> 광각/표준 화각 렌즈 (좁은 4~5m 골목·실내 촬영용)</label>
+          </div>
+        </article>
+
         <div class="page-turn-bar">
           <button type="button" class="turn-btn prev" onclick="prevPage()">← ④ 예산 배분 상세표로</button>
           <button type="button" class="turn-btn" onclick="goToPage(1)">↺ ① 처음 표지로 돌아가기</button>
@@ -2032,11 +2454,130 @@
     }
 
     function updateSurvey() {
-      const boxes = Array.from(document.querySelectorAll('.survey-check input[type="checkbox"]'));
-      const done = boxes.filter(b => b.checked).length;
+      const boxes = Array.from(document.querySelectorAll('.survey-check:not(.pack-check) input[type="checkbox"]'));
+      const state = boxes.map(b => b.checked);
+      const done = state.filter(Boolean).length;
       const badge = document.getElementById('surveyScore');
       if (badge) badge.textContent = done + ' / ' + boxes.length + ' 완료';
+      try { localStorage.setItem('inecho_survey_v1', JSON.stringify(state)); } catch (e) {}
     }
+
+    function updatePacking() {
+      const boxes = Array.from(document.querySelectorAll('.pack-check input[type="checkbox"]'));
+      const state = boxes.map(b => b.checked);
+      const done = state.filter(Boolean).length;
+      const badge = document.getElementById('packScore');
+      if (badge) badge.textContent = done + ' / ' + boxes.length + ' 완료';
+      try { localStorage.setItem('inecho_pack_v1', JSON.stringify(state)); } catch (e) {}
+    }
+
+    const BAY_SPOTS = [
+      {
+        title: '① 히데 선착장 (이네만 유람선 · 日出)',
+        dist: '남서 입구 · 중심부 도보 20분',
+        desc: '이네만 남서쪽 진입부에 위치한 유람선 발착지(매시 정각·30분 운항, 약 25분 소요)입니다. 바다 정면에서 아오시마 섬과 후나야 1층 배 차고 개구부 전체를 관측하는 출발점입니다.',
+        focus: '🔍 건축 포인트: 해상 정면 아치형 보트 차고 열과 해수면 밀착 석축 기초 확인',
+        url: 'https://www.google.com/maps/search/?api=1&query=Ine+Bay+Sightseeing+Boat+Hide'
+      },
+      {
+        title: '② 이네우라 공원 · 이네 정류장 (마을 중심)',
+        dist: '서안 중심 · 버스 하차 지점',
+        desc: '탄고카이리쿠 버스 핵심 정류장과 이네초 관광안내소가 인접한 중앙 거점입니다. 당일 공개 후나야 안내 및 무료 대여 자전거(이네 링링 사이클) 이용 동선의 기준점입니다.',
+        focus: '🔍 건축 포인트: 도로 양측 오모야(본가)와 후나야의 대칭 배치 및 야경 수면 반사',
+        url: 'https://www.google.com/maps/search/?api=1&query=Ine+Bus+Stop+Kyoto'
+      },
+      {
+        title: '③ 무카이 주조 (向井酒造 · 히라타 구간)',
+        dist: '북서 만곡부 · 공원 도보 6분',
+        desc: '1754년 창립 이래 바다 바로 옆에서 전통 방식으로 고대 적미주 이네만카이를 빚는 목조 양조장입니다. 굵은 대들보와 해풍 통풍창이 그대로 보존되어 있습니다.',
+        focus: '🔍 건축 포인트: 해양 습기·해풍을 활용한 목조 양조실 천장 트러스와 흙벽 결구',
+        url: 'https://www.google.com/maps/search/?api=1&query=Mukai+Shuzo+Ine'
+      },
+      {
+        title: '④ 미치노에키 후나야노사토 공원 전망대',
+        dist: '북쪽 고지대 · 도보 오르막 15분 / 버스 4분',
+        desc: '이네만을 내려다보는 해발 고지대 데크 전망대입니다. 230여 채 후나야가 C자형 해안을 따라 빈틈없이 늘어선 도시적 스카이라인과 아오시마 방파 효과를 조감합니다.',
+        focus: '🔍 건축 포인트: 맞배 기와지붕 군집 리듬과 배후 산림-도로-수변 단면 구조 파악',
+        url: 'https://www.google.com/maps/search/?api=1&query=Michi-no-Eki+Funaya+no+Sato+Ine'
+      },
+      {
+        title: '⑤ 후나야 비요리 · INE CAFE (가메야마 구간)',
+        dist: '북동 만곡부 · 주조 자전거 5분',
+        desc: '전통 후나야 1층 차고 골조를 살리고 수면 쪽에 대형 픽스드 유리창과 해안 데크를 결합해 현대적으로 재생한 이네초 대표 리노베이션 복합 공간입니다.',
+        focus: '🔍 건축 포인트: 노후 목재 트러스 노출 보존 + 신설 유리 커튼월/방습 데크 접합부',
+        url: 'https://www.google.com/maps/search/?api=1&query=INE+CAFE+Kyoto'
+      },
+      {
+        title: '⑥ 다테이시(立石) 해안 · 동안 경관 포인트',
+        dist: '동쪽 반도 · INE CAFE 도보 12분',
+        desc: '만 동쪽 끝단에서 서안의 핵심 후나야 군집과 배후 산세를 가장 정직한 광각 구도로 바라볼 수 있는 조용한 어촌 어구 작업 구간입니다.',
+        focus: '🔍 건축 포인트: 원형 목조 창고의 소토와리(나무판자) 풍화 디테일과 조수 안벽 높이',
+        url: 'https://www.google.com/maps/search/?api=1&query=Tateishi+Ine+Kyoto'
+      }
+    ];
+
+    function selectBaySpot(idx) {
+      const s = BAY_SPOTS[idx];
+      if (!s) return;
+      document.querySelectorAll('.bay-pin, .pin-pill').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.spot) === idx);
+      });
+      document.getElementById('spotTitle').textContent = s.title;
+      document.getElementById('spotDist').textContent = s.dist;
+      document.getElementById('spotDesc').textContent = s.desc;
+      document.getElementById('spotFocus').textContent = s.focus;
+      document.getElementById('spotMapLink').href = s.url;
+    }
+
+    function getExchangeRate() {
+      const r = parseFloat(document.getElementById('ratePer100')?.value || '900');
+      return isFinite(r) && r > 0 ? r / 100 : 9;
+    }
+
+    function saveRate() {
+      try { localStorage.setItem('inecho_rate_100', document.getElementById('ratePer100').value); } catch (e) {}
+    }
+
+    function convertJpy() {
+      const jpy = parseFloat(document.getElementById('calcJpy')?.value || '0');
+      const krwEl = document.getElementById('calcKrw');
+      if (krwEl) krwEl.value = isFinite(jpy) ? Math.round(jpy * getExchangeRate()) : 0;
+    }
+
+    function convertKrw() {
+      const krw = parseFloat(document.getElementById('calcKrw')?.value || '0');
+      const jpyEl = document.getElementById('calcJpy');
+      if (jpyEl) jpyEl.value = isFinite(krw) ? Math.round(krw / getExchangeRate()) : 0;
+    }
+
+    function setPresetJpy(amount) {
+      const jpyEl = document.getElementById('calcJpy');
+      if (jpyEl) {
+        jpyEl.value = amount;
+        convertJpy();
+      }
+    }
+
+    function restoreLocalState() {
+      try {
+        const s = JSON.parse(localStorage.getItem('inecho_survey_v1') || '[]');
+        const sBoxes = document.querySelectorAll('.survey-check:not(.pack-check) input[type="checkbox"]');
+        sBoxes.forEach((b, i) => { if (typeof s[i] === 'boolean') b.checked = s[i]; });
+        updateSurvey();
+
+        const p = JSON.parse(localStorage.getItem('inecho_pack_v1') || '[]');
+        const pBoxes = document.querySelectorAll('.pack-check input[type="checkbox"]');
+        pBoxes.forEach((b, i) => { if (typeof p[i] === 'boolean') b.checked = p[i]; });
+        updatePacking();
+
+        const savedRate = localStorage.getItem('inecho_rate_100');
+        if (savedRate && document.getElementById('ratePer100')) {
+          document.getElementById('ratePer100').value = savedRate;
+          convertJpy();
+        }
+      } catch (e) {}
+    }
+    restoreLocalState();
 
     // Touch swipe right/left page navigation
     let touchStartX = 0;
