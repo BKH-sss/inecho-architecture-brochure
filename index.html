@@ -603,7 +603,12 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
+    }
+
+    .cover-swipe-banner .turn-btn {
+      flex: 0 0 auto;
+      width: 100%;
     }
 
     /* Timeline Page */
@@ -685,17 +690,40 @@
     .slot-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 9px;
+    }
+
+    .day-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: rgba(58, 40, 27, 0.06);
+      padding: 6px 9px;
+      border-left: 2.5px solid var(--ink-teal);
     }
 
     .slot-row {
       display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 8px;
-      font-size: 12.4px;
-      line-height: 1.52;
-      padding-bottom: 6px;
-      border-bottom: 1px dotted rgba(58, 40, 27, 0.25);
+      grid-template-columns: 88px 1fr;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.56;
+      padding-bottom: 8px;
+      border-bottom: 1px dotted rgba(58, 40, 27, 0.3);
+    }
+
+    @media (max-width: 420px) {
+      .slot-row {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+      .slot-left {
+        flex-direction: row !important;
+        align-items: center;
+      }
     }
 
     .slot-row:last-child {
@@ -703,10 +731,73 @@
       padding-bottom: 0;
     }
 
+    .slot-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
     .slot-time {
       font-weight: 900;
       color: var(--ink-teal);
       font-size: 11.4px;
+      white-space: nowrap;
+    }
+
+    .slot-kind {
+      font-size: 9.8px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border: 1px solid var(--ink-line);
+      background: rgba(255, 249, 236, 0.85);
+      color: var(--ink-dark);
+      white-space: nowrap;
+    }
+
+    .slot-kind.transit { border-color: var(--ink-teal); color: var(--ink-teal); }
+    .slot-kind.arch { border-color: var(--ink-rust); color: var(--ink-rust); background: rgba(140, 47, 29, 0.08); }
+    .slot-kind.food { border-color: var(--ink-olive); color: var(--ink-olive); }
+
+    .slot-focus {
+      margin-top: 4px;
+      padding: 4px 8px;
+      font-size: 11.4px;
+      line-height: 1.46;
+      background: rgba(29, 92, 90, 0.08);
+      border-left: 2.5px solid var(--ink-teal);
+      color: var(--ink-dark);
+    }
+
+    .day-planb {
+      font-size: 11.5px;
+      line-height: 1.48;
+      background: rgba(140, 47, 29, 0.06);
+      border: 1px dashed rgba(140, 47, 29, 0.45);
+      padding: 7px 9px;
+      color: var(--ink-body);
+    }
+
+    .survey-check {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12px;
+      padding: 6px 8px;
+      border: 1px solid rgba(58, 40, 27, 0.35);
+      background: rgba(255, 250, 240, 0.65);
+      cursor: pointer;
+    }
+
+    .check-item input {
+      margin-top: 3px;
+      accent-color: var(--ink-rust);
     }
 
     /* Budget Page */
@@ -1079,7 +1170,8 @@
 
                 <rect x="52" y="108" width="256" height="46" fill="#caa679" stroke="#3a281b" stroke-width="1.6"/>
                 <line x1="68" y1="108" x2="68" y2="154" stroke="#3a281b" stroke-width="3.2"/>
-                <line x1="180" y1="108" x2="180" y2="154" stroke="#3a281b" stroke-width="2.2" stroke-dasharray="3,2"/>
+                <line x1="180" y1="108" x2="180" y2="114" stroke="#3a281b" stroke-width="2" opacity="0.45"/>
+                <line x1="180" y1="148" x2="180" y2="154" stroke="#3a281b" stroke-width="2" opacity="0.45"/>
                 <line x1="292" y1="108" x2="292" y2="154" stroke="#3a281b" stroke-width="3.2"/>
                 <text x="180" y="127" text-anchor="middle" font-size="11.5" fill="#23170f" font-weight="800">1F: 선착장(어선 차고) · 어구 작업실</text>
                 <text x="180" y="143" text-anchor="middle" font-size="9.2" fill="#3a281b">개방형 목조 기둥(밤나무/삼나무 토대) · 만을 향한 정면</text>
@@ -1186,36 +1278,97 @@
     <!-- ===================================================================== -->
     <!-- PAGE 3: DETAILED 4N5D TIMELINE                                        -->
     <!-- ===================================================================== -->
-    <section class="book-page" data-page="3" data-hash="timeline" data-title="4박 5일 상세 탐방 타임라인">
+    <section class="book-page" data-page="3" data-hash="timeline" data-title="4박 5일 초상세 탐방 타임라인">
       <div class="chapter-spread">
         <div class="chapter-header-box">
           <div>
-            <div class="chapter-num">CHAPTER 03 · 4N5D FIELD ITINERARY</div>
-            <h1 class="chapter-title">4박 5일 건축 탐방 상세 타임라인</h1>
-            <p class="chapter-lead">교토 출발(아마노하시다테 철도/버스 환승)부터 이네초 현지 도보·유람선·개조 공간 답사 및 복귀까지 시간대별 세부 일정입니다.</p>
+            <div class="chapter-num">CHAPTER 03 · 4N5D FIELD EXPEDITION TIMELINE</div>
+            <h1 class="chapter-title">4박 5일 건축 탐방 초상세 타임라인</h1>
+            <p class="chapter-lead">교토 출발(특급·단고철도·탄고버스 환승)부터 이네초 현지 시간대별 동선, 정류장/선착장 지명, 건축 관찰 포인트, 우천·막차 대비책까지 모두 수록한 실전 필드 일정표입니다.</p>
           </div>
-          <span class="tag-sepia">오전 · 점심 · 오후 · 저녁 풀코스</span>
+          <span class="tag-sepia">전구간 시간표 · 관찰 포인트 완비</span>
         </div>
 
-        <!-- Master Transit Overview -->
+        <!-- Master Transit + Summary Matrix -->
         <div class="article-block">
           <div class="article-title-bar">
-            <h2>교토 시내 ↔ 이네초 표준 접근 동선 (편도 약 3시간 ~ 3시간 20분)</h2>
-            <span class="tag-teal">환승 핵심 3구간</span>
+            <h2>교토 ↔ 이네초 환승 체계 &amp; 5일 한눈에 보기</h2>
+            <span class="tag-teal">편도 약 3시간 15분</span>
           </div>
           <div class="route-overview">
             <div class="route-node">
               <strong>구간 1 · 철도 (약 2시간 10분)</strong>
-              교토역 출발 → JR 특급 「하시다테」 또는 산인선+단고철도 환승 → 아마노하시다테역 하차
+              교토역(중앙개찰 31~34번선) → JR 특급 「하시다테」 직통 또는 후쿠치야마 경유 단고철도 → <b>아마노하시다테역</b>
             </div>
             <div class="route-node">
               <strong>구간 2 · 노선버스 (약 55~60분)</strong>
-              아마노하시다테역 앞 정류장 → 탄고카이리쿠 버스(이네·가마뉴 선) → 이네 정류장 / 히데 하차
+              아마노하시다테역 앞 1번 승강장 → <b>탄고카이리쿠 버스</b>(이네·가마뉴 선) → 히데(유람선) / 이네(중심) / 후나야노사토
             </div>
             <div class="route-node">
-              <strong>구간 3 · 현지 이동 (도보·선박)</strong>
-              이네우라 5km 만곡 도보(전동 자전거 병행) + 이네만 유람선(30분 주기 순환) 해상 관측
+              <strong>구간 3 · 현지 기동 (도보·자전거·선박)</strong>
+              해안 5km 도보 + 무료 <b>이네 링링 사이클</b>(전동/일반 대여 자전거) + <b>이네만 유람선</b>(25분 해상 루프)
             </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th>일차</th>
+                  <th>핵심 구간 &amp; 이동 수단</th>
+                  <th>건축 탐방 테마</th>
+                  <th style="text-align:right;">도보·체류</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>DAY 1</td>
+                  <td>교토 → 아마노하시다테 → 이네</td>
+                  <td>입지 지형 및 해질녘 1차 해안 입면 관측</td>
+                  <td class="amt">도보 3km</td>
+                </tr>
+                <tr>
+                  <td>DAY 2</td>
+                  <td>히데 선착장 ↔ 보존지구 5km</td>
+                  <td>유람선 해상 파사드 + 230채 석축·지붕 전수 답사</td>
+                  <td class="amt">선박 + 6km</td>
+                </tr>
+                <tr>
+                  <td>DAY 3</td>
+                  <td>히라타·가메야마 도보 동선</td>
+                  <td>공개 후나야 내부 실측 + 무카이 주조·INE CAFE 비교</td>
+                  <td class="amt">도보 4.5km</td>
+                </tr>
+                <tr>
+                  <td>DAY 4</td>
+                  <td>후나야 스테이 → 고지대 전망대</td>
+                  <td>숙박 체류 검증 + 만곡 전체 스카이라인 부감 촬영</td>
+                  <td class="amt">도보 4km</td>
+                </tr>
+                <tr>
+                  <td>DAY 5</td>
+                  <td>이네 → 아마노하시다테 → 교토</td>
+                  <td>아침 순광 디테일 보완 + 교토 마치야 대비 정리</td>
+                  <td class="amt">철도+버스</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Interactive Field Survey Checklist -->
+        <div class="article-block">
+          <div class="article-title-bar">
+            <h2>📐 현장 건축 실측·기록 체크리스트 (터치하여 완료 표시)</h2>
+            <span class="tag-sepia" id="surveyScore">0 / 6 완료</span>
+          </div>
+          <div class="survey-check">
+            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 1층 어선 선착장 목재 기둥·석축 기초 접합부 스케치</label>
+            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 유람선에서 본 1층 아치 개구부·지붕 리듬 촬영</label>
+            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 마을 도로 너머 본가(오모야)와 후나야 배치 간격 확인</label>
+            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 무카이 주조 목조 트러스·해풍 통풍창 구조 기록</label>
+            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> INE CAFE 유리 커튼월·데크 리노베이션 접합 관찰</label>
+            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 미치노에키 전망대에서 아오시마 방파 배치 조감 촬영</label>
           </div>
         </div>
 
@@ -1223,27 +1376,69 @@
         <div class="day-filter" aria-label="탐방 일차별 필터">
           <button type="button" class="day-pill active" onclick="filterDay('all', this)">전체 보기 (5일)</button>
           <button type="button" class="day-pill" onclick="filterDay('1', this)">DAY 1 (교토→이네)</button>
-          <button type="button" class="day-pill" onclick="filterDay('2', this)">DAY 2 (보존지구·유람선)</button>
-          <button type="button" class="day-pill" onclick="filterDay('3', this)">DAY 3 (주조·리노베이션)</button>
+          <button type="button" class="day-pill" onclick="filterDay('2', this)">DAY 2 (유람선·보존지구)</button>
+          <button type="button" class="day-pill" onclick="filterDay('3', this)">DAY 3 (내부·주조·카페)</button>
           <button type="button" class="day-pill" onclick="filterDay('4', this)">DAY 4 (체류·전망대)</button>
           <button type="button" class="day-pill" onclick="filterDay('5', this)">DAY 5 (디테일·복귀)</button>
         </div>
 
-        <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:14px;">
           <!-- DAY 1 -->
           <article class="day-card" data-day="1">
             <div class="day-card-head">
               <div class="day-badge-wrap">
                 <span class="day-num">DAY 1</span>
-                <strong style="font-size:14.5px;color:var(--ink-dark);">교토 출발 → 아마노하시다테 경유 → 이네초 입성</strong>
+                <strong style="font-size:15px;color:var(--ink-dark);">교토 출발 → 아마노하시다테 환승 → 이네초 입성</strong>
               </div>
-              <span class="tag-teal">이동 + 일몰 해안 오리엔테이션</span>
+              <span class="tag-teal">이동 + 지형 오리엔테이션</span>
+            </div>
+            <div class="day-meta-strip">
+              <span>🚆 교토→이네 편도 ~3h 15m</span>
+              <span>· 🚶 현지 도보 약 3km</span>
+              <span>· 🏨 숙소: 이네 중심부 민숙 1일차</span>
             </div>
             <div class="slot-list">
-              <div class="slot-row"><div class="slot-time">09:20 ~ 11:30</div><div><b>교토역 출발 · 열차 이동:</b> 특급 하시다테(직통) 또는 후쿠치야마 경유 단고철도 탑승. 단고 반도 내륙에서 동해 해안으로 지형이 바뀌는 구간 조망.</div></div>
-              <div class="slot-row"><div class="slot-time">11:35 ~ 13:45</div><div><b>아마노하시다테 점심 및 환승 대기:</b> 사주 지형 주변 점심 식사 후, 버스 시각표(배차 약 40~60분)에 맞춰 역 앞 탄고카이리쿠 버스 정류장 대기.</div></div>
-              <div class="slot-row"><div class="slot-time">13:50 ~ 14:50</div><div><b>단고 해안 노선버스 탑승:</b> 이네만 방면 해안 도로를 따라 이동(약 55분). 만 입구에 들어서며 아오시마 섬과 첫 후나야 군집 확인.</div></div>
-              <div class="slot-row"><div class="slot-time">15:10 ~ 18:30</div><div><b>숙소 체크인 &amp; 일몰 1차 산책:</b> 이네 중심부 체크인 후 이네우라 공원~칠면산(지메이잔) 해안 도로를 걸으며 해질녘 후나야 실루엣 및 석축 단차 답사, 해산물 석식.</div></div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">08:45 ~ 09:20</span><span class="slot-kind transit">준비·집결</span></div>
+                <div><b>교토역 도착 및 열차 승강장 확인:</b> JR 교토역 산인본선(31~34번 홈)에서 특급 <i>하시다테</i> 좌석 및 간사이 와이드 패스(또는 단고 철도권) 개찰 확인. 교토 시내에서 마실 물과 간단한 간식 확보.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">09:25 ~ 11:35</span><span class="slot-kind transit">특급·단고철도</span></div>
+                <div><b>교토 → 아마노하시다테역 철도 이동 (약 2시간 10분):</b> 교토 분지를 빠져나와 가메오카·아야베·후쿠치야마를 거쳐 미야즈만 연안으로 진입.
+                  <div class="slot-focus">🔍 <b>지형 전환 관찰:</b> 내륙 산간 민가의 급경사 지붕에서 해안 다가갈수록 낮고 밀집된 목조 가옥으로 변하는 풍경 확인.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">11:40 ~ 13:30</span><span class="slot-kind food">중식·사주답사</span></div>
+                <div><b>아마노하시다테 역전 점심 및 모래사주 입구 확인:</b> 역 바로 앞 식당가에서 단고 해산물 덮밥/우동 식사. 코인 로커에 큰 캐리어를 임시 보관하고 회전교(가이센쿄) 도보 7분 구간 산책.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">13:35 ~ 13:55</span><span class="slot-kind transit">버스 대기</span></div>
+                <div><b>아마노하시다테역 앞 버스 정류장 대기:</b> 배차 간격이 <b>약 40~60분</b>이므로 최소 15분 전 도착. 행선지 표지판에서 「伊根(이네)·蒲入(가마뉴)·経ヶ岬」 방면 확인 및 소액 현금/교통패스 준비.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">13:55 ~ 14:55</span><span class="slot-kind transit">탄고버스(55분)</span></div>
+                <div><b>단고 해안 노선버스 탑승 → 「이네(伊根)」 하차:</b> 미야즈만 해안선을 따라 북상. 오른쪽 창가에 앉으면 바다와 아오시마 섬, 첫 후나야 군집이 파노라마로 펼쳐집니다.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">15:10 ~ 16:00</span><span class="slot-kind">체크인·안내</span></div>
+                <div><b>숙소 체크인 &amp; 이네초 관광안내소 방문:</b> 짐을 풀고 관광안내소에서 종이 지도·당일 내부 공개 후나야 리스트·유람선 할인 여부를 확인합니다.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">16:15 ~ 18:15</span><span class="slot-kind arch">일몰 해안답사</span></div>
+                <div><b>이네우라 공원 ↔ 칠면산(지메이잔) 해안 골목 1차 워킹:</b> 해 질 무렵 사광(斜光)을 받는 230여 채의 맞배지붕 실루엣과 좁은 마을 길의 척도를 체감합니다.
+                  <div class="slot-focus">🔍 <b>첫날 체크포인트:</b> 산 쪽 본가(오모야)와 바다 쪽 후나야가 4~5m 폭 도로를 사이에 두고 쌍으로 마주보는 마을 단면 확인.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">18:30 ~ 20:00</span><span class="slot-kind food">석식·정리</span></div>
+                <div><b>이네 현지 식당 석식 및 1일차 현장 메모 정리:</b> 숙소 복귀 후 내일 오전 유람선 첫 배·대여 자전거 시간 확인. (이네 시골 마을은 19시 이후 영업 종료 점포가 많으니 사전 예약 권장)</div>
+              </div>
+            </div>
+            <div class="day-planb">💡 <b>Plan B (열차 지연·버스 놓침 시):</b> 아마노하시다테~이네 택시는 편도 약 35분(약 6,000~7,000엔) 소요되며, 시간이 16시 이후로 늦어질 경우 당일 교토 출발을 1시간 앞당기거나 아마노하시다테 뷰랜드 선 관람 후 오후 막전 버스를 탑승하세요.</div>
+            <div class="btn-row">
+              <a class="btn-ink outline" href="https://www.google.com/maps/search/?api=1&query=Amanohashidate+Station" target="_blank" rel="noopener">🚆 아마노하시다테역</a>
+              <a class="btn-ink" href="https://www.google.com/maps/search/?api=1&query=Ine+Bus+Stop+Kyoto" target="_blank" rel="noopener">🚏 이네 정류장 · 안내소</a>
             </div>
           </article>
 
@@ -1252,15 +1447,53 @@
             <div class="day-card-head">
               <div class="day-badge-wrap">
                 <span class="day-num">DAY 2</span>
-                <strong style="font-size:14.5px;color:var(--ink-dark);">이네우라 보존지구 전수 도보 &amp; 이네만 유람선</strong>
+                <strong style="font-size:15px;color:var(--ink-dark);">이네만 해상 유람선 파사드 &amp; 보존지구 5km 전수 도보</strong>
               </div>
-              <span class="tag-teal">육상 입면 + 해상 정면 파사드 관측</span>
+              <span class="tag-teal">해상 정면 + 육상 전구간 실측</span>
+            </div>
+            <div class="day-meta-strip">
+              <span>🛳️ 유람선 약 25분 (히데 선착장)</span>
+              <span>· 🚲 무료 자전거 + 도보 6km</span>
+              <span>· 📷 오후 역광 피한 순광 구도 배분</span>
             </div>
             <div class="slot-list">
-              <div class="slot-row"><div class="slot-time">08:30 ~ 11:00</div><div><b>히데 선착장 &amp; 이네만 유람선 승선:</b> 매시 정각·30분 출발 순환 유람선(약 25분 소요) 탑승. 육지 도로에서는 보이지 않던 1층 아치형 배 차고 개구부와 수면 밀착 기둥 열(列)을 해상 정면에서 촬영·기록.</div></div>
-              <div class="slot-row"><div class="slot-time">11:15 ~ 13:00</div><div><b>현지 수산시장 점심 &amp; 휴식:</b> 이네만 양식 방어(이네 부리) 또는 제철 생선 정식 답사.</div></div>
-              <div class="slot-row"><div class="slot-time">13:20 ~ 17:30</div><div><b>보존지구 5km 선형 배치 도보 답사:</b> 서안·북안·동안을 따라 230여 채의 지붕 용마루 방향, 도로 너머 본가(오모야)와 후나야의 동선 단절/연결 방식, 슬립웨이 경사각 비교 스케치. (무료 관광 대여 자전거 활용 가능)</div></div>
-              <div class="slot-row"><div class="slot-time">18:00 ~ 20:00</div><div><b>어촌 야경 관측 및 저녁 식사:</b> 해수면에 비치는 후나야 창살 격자(고시) 조명과 조수 파고 체감 기록.</div></div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">08:00 ~ 08:45</span><span class="slot-kind food">조식·준비</span></div>
+                <div><b>이른 아침 항구 산책 &amp; 조식:</b> 주민들이 1층 선착장에서 아침 출항·그물 손질을 하는 시간대. 소음을 줄이고 멀리서 어업 생활 건축의 실제 작동을 관찰합니다.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">09:00 ~ 10:30</span><span class="slot-kind transit">이네만 유람선</span></div>
+                <div><b>히데(日出) 선착장 이동 → 이네만 유람선 09:30 승선 (약 25분):</b> 2층 오픈 데크 오른쪽/후미 자리를 권장합니다.
+                  <div class="slot-focus">🔍 <b>해상 전용 관측:</b> 육상 도로에서는 절대 볼 수 없는 「수면 직결 1층 배 차고 개구부(선박 출입구)」, 아오시마 섬의 파도 차단각, 230여 채의 연속 입면 높낮이 촬영.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">10:45 ~ 12:15</span><span class="slot-kind arch">동안·다테이시 구간</span></div>
+                <div><b>선착장 → 다테이시(立石) 해안 도보 답사:</b> 만 동쪽 끝단에서 서쪽 본 마을 전체를 바라보는 광각 앵글 확보. 어촌 공동 창고와 후나야 측벽 간격 실측.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">12:20 ~ 13:45</span><span class="slot-kind food">중식 (부리정식)</span></div>
+                <div><b>이네만 수산·미치노에키 주변 중식:</b> 이네 특산 양식 방어(이네 부리) 덮밥 또는 생선구이 정식으로 현지 어업 식문화 체험.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">14:00 ~ 16:45</span><span class="slot-kind arch">전수 도보·자전거</span></div>
+                <div><b>이네우라 보존지구 서안·북안 전구간 정밀 답사 (가메야마 ↔ 히라타):</b> 무료 대여 자전거(이네 링링 사이클)와 도보를 병행하며 230여 채 전수 구간을 따라 이동.
+                  <div class="slot-focus">🔍 <b>건축 디테일 비교:</b> ① 석축 안벽의 돌 쌓기 방식(메지 유무·높이), ② 슬립웨이(船揚げ場) 콘크리트/목재 경사각, ③ 해풍 부식을 견디는 2층 시토미도(격자창)와 소토와리 나무판자 외벽.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">17:00 ~ 18:15</span><span class="slot-kind arch">매직아워·조명</span></div>
+                <div><b>이네우라 공원 해안 수변 야경 관찰:</b> 후나야 2층 격자문 사이로 새어 나오는 따뜻한 백열등 불빛이 잔잔한 내만 수면에 반사되는 야간 경관 기록.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">18:30 ~ 20:00</span><span class="slot-kind food">석식·스케치</span></div>
+                <div><b>해산물 석식 &amp; 2일차 평면·입면 스케치 보완:</b> 낮 동안 촬영한 가옥 번호·배치 위치와 도로 관계를 메모에 매핑.</div>
+              </div>
+            </div>
+            <div class="day-planb">💡 <b>Plan B (파도·우천 시):</b> 강우 시 자전거 대신 도보 + 노선버스 짧은 구간 탑승으로 전환하고, 1층 개방 처마 아래 비를 피할 수 있는 히데 선착장 상점가·이네초 역사자료 전시를 오전으로 당깁니다.</div>
+            <div class="btn-row">
+              <a class="btn-ink" href="https://www.google.com/maps/search/?api=1&query=Ine+Bay+Sightseeing+Boat+Hide" target="_blank" rel="noopener">🛳️ 히데 유람선 선착장</a>
+              <a class="btn-ink outline" href="https://www.google.com/maps/search/?api=1&query=Ineura+Park+Kyoto" target="_blank" rel="noopener">📍 이네우라 공원</a>
             </div>
           </article>
 
@@ -1269,15 +1502,51 @@
             <div class="day-card-head">
               <div class="day-badge-wrap">
                 <span class="day-num">DAY 3</span>
-                <strong style="font-size:14.5px;color:var(--ink-dark);">후나야 내부 수직 구조 견학 &amp; 무카이 주조·개조 카페</strong>
+                <strong style="font-size:15px;color:var(--ink-dark);">공개 후나야 내부 실측 &amp; 무카이 주조·현대 리노베이션 비교</strong>
               </div>
-              <span class="tag-sepia">전통 원형 vs 현대 리노베이션 심층 비교</span>
+              <span class="tag-sepia">원형 보존 vs 현대 재생 심층 분석</span>
+            </div>
+            <div class="day-meta-strip">
+              <span>📐 내부 구조·목조 결구 집중일</span>
+              <span>· 🚶 도보 약 4.5km (히라타~가메야마 밀집구간)</span>
+              <span>· 🍶 무카이 주조 + INE CAFE 연계</span>
             </div>
             <div class="slot-list">
-              <div class="slot-row"><div class="slot-time">09:00 ~ 11:30</div><div><b>내부 공개 후나야 견학 (고야마 가옥 등):</b> 허가된 공개 가옥에서 1층 선착장 목재 결구·그물 걸이 들보 및 2층 다다미 주거 공간의 계단 동선·채광 구조 실측.</div></div>
-              <div class="slot-row"><div class="slot-time">11:45 ~ 13:30</div><div><b>무카이 주조(向井酒造) 답사 &amp; 주변 중식:</b> 1754년 창립 목조 양조장의 해풍 환기창, 대들보 구조 보존 상태 및 양조·판매 공간 동선 분리 확인.</div></div>
-              <div class="slot-row"><div class="slot-time">13:45 ~ 17:00</div><div><b>후나야 비요리(舟屋日和) · INE CAFE 리노베이션 분석:</b> 1층 보트 차고에 유리 커튼월과 목조 데크를 결합한 현대적 개조 디테일(해풍/방습 마감, 조망 프레임) 스케치 및 티타임 답사.</div></div>
-              <div class="slot-row"><div class="slot-time">17:30 ~ 20:00</div><div><b>개조 다이닝(해궁 등) 또는 이네 현지식 석식:</b> 저녁 시간대 상업 리노베이션 공간의 조도 설계 및 야간 수변 활용 사례 관찰.</div></div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">09:00 ~ 10:30</span><span class="slot-kind arch">내부 공개 가옥</span></div>
+                <div><b>공개 후나야 내부 견학 (고야마 가옥/공개 민가 2곳 비교):</b> 정식 공개 허가된 후나야에 입장(입장료/보존 협력금 소액 현금 지참).
+                  <div class="slot-focus">🔍 <b>내부 실측 포인트:</b> 1층 보트 정박 공간의 기둥 간격(약 3.6~4.5m 경간), 천장 어구 걸이 보, 2층 다다미방으로 오르는 가파른 목조 계단 위치와 해풍 통풍 동선.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">10:45 ~ 12:15</span><span class="slot-kind arch">무카이 주조 답사</span></div>
+                <div><b>무카이 주조(向井酒造 · 1754년 창립) 건축 답사 및 시음:</b> 바다 바로 옆 양조장의 공간 구성을 살핍니다.
+                  <div class="slot-focus">🔍 <b>산업 유산 포인트:</b> 양조장 1층의 두꺼운 목조 보와 흙벽·나무판자 벽체가 여름 해풍을 조절해 발효 온도를 유지하는 전통 환경 조절 기법.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">12:20 ~ 13:45</span><span class="slot-kind food">중식 (와다츠미/식당)</span></div>
+                <div><b>후나야 비요리 내 식당(해궁) 또는 마을 전통 식당 중식:</b> 해안 개조 식당의 실내 목조 노출 천장과 바다 조망 좌석 배치 체험.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">14:00 ~ 16:30</span><span class="slot-kind arch">리노베이션 분석</span></div>
+                <div><b>후나야 비요리(舟屋日和) · INE CAFE 공간 재해석 분석:</b> 전통 보트 차고를 현대 카페·교류 시설로 개조한 대표 건축 클러스터를 세밀히 관찰합니다.
+                  <div class="slot-focus">🔍 <b>재생 디테일 포인트:</b> ① 1층 기존 트러스·고재를 남긴 채 수면 쪽에 삽입한 대형 픽스드 유리창, ② 수면 위로 캔틸레버 형태로 뻗은 해안 목재 데크, ③ 습기·염해 방지 마감재 선택.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">16:45 ~ 18:15</span><span class="slot-kind arch">전건지구 규정 비교</span></div>
+                <div><b>신축·개보수 주택 vs 원형 고택 외관 비교 워킹:</b> 보존지구 내 신축/대수선 시 의무 적용되는 경사 지붕·목재 루버·저채도 외장재 가이드라인 실제 적용 사례 확인.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">18:30 ~ 20:30</span><span class="slot-kind food">석식·체크</span></div>
+                <div><b>이네 현지 석식 &amp; 후나야 스테이 체크인 준비:</b> 4일차 체류형 숙박(후나야 스테이) 이동 전 야간 조명 연출 비교 촬영.</div>
+              </div>
+            </div>
+            <div class="day-planb">💡 <b>Plan B (무카이 주조·INE CAFE 휴무일 대비):</b> 수요일 등 비정기 휴무가 있을 수 있으므로, 출발 1주 전 공식 인스타그램/관광협회 휴무 공지를 확인하고 필요 시 DAY 2 오후와 DAY 3 일정을 서로 맞바꾸세요.</div>
+            <div class="btn-row">
+              <a class="btn-ink teal" href="https://www.google.com/maps/search/?api=1&query=Mukai+Shuzo+Ine" target="_blank" rel="noopener">🍶 무카이 주조</a>
+              <a class="btn-ink" href="https://www.google.com/maps/search/?api=1&query=INE+CAFE+Kyoto" target="_blank" rel="noopener">☕ INE CAFE · 후나야 비요리</a>
             </div>
           </article>
 
@@ -1286,15 +1555,49 @@
             <div class="day-card-head">
               <div class="day-badge-wrap">
                 <span class="day-num">DAY 4</span>
-                <strong style="font-size:14.5px;color:var(--ink-dark);">후나야 숙박 체감 &amp; 전망대 고지대 스카이라인 조감</strong>
+                <strong style="font-size:15px;color:var(--ink-dark);">후나야 숙박 체류 검증 &amp; 고지대 전망대 전체 조감</strong>
               </div>
-              <span class="tag-teal">체류형 건축 검증 + 조감도 기록</span>
+              <span class="tag-teal">체류형 건축 체감 + 항공시점 스카이라인</span>
+            </div>
+            <div class="day-meta-strip">
+              <span>🏡 후나야 개조 숙소 1박 체감</span>
+              <span>· ⛰️ 미치노에키 전망대 조감</span>
+              <span>· 🚶 도보 약 4km</span>
             </div>
             <div class="slot-list">
-              <div class="slot-row"><div class="slot-time">06:30 ~ 09:30</div><div><b>후나야 스테이 새벽 체감:</b> 실제 후나야 개조 숙소 내부에서 새벽 간만 수위 변화, 파도 음향 차단 수준, 단열/제습 설비 작동 체감 기록 및 조식.</div></div>
-              <div class="slot-row"><div class="slot-time">10:00 ~ 12:30</div><div><b>미치노에키 후나야노사토 공원 전망대 조감:</b> 고지대 전망 데크에 올라 아오시마 섬과 이네만 전체 C자형 만곡 스카이라인, 맞배지붕 군집 패턴 촬영.</div></div>
-              <div class="slot-row"><div class="slot-time">13:30 ~ 17:00</div><div><b>이네 관광안내소 자료 수집 &amp; 소규모 공방·고택 비교:</b> 보존지구 관리 가이드북 열람 및 현대식 보수 주택(전통 외관 유지 규정 준수 사례) vs 노후 원형 가옥 비교.</div></div>
-              <div class="slot-row"><div class="slot-time">18:00 ~ 20:00</div><div><b>4일차 데이터 정리 &amp; 교토 복귀 준비:</b> 교토 연계 마지막 날(교토역 인근 1박 또는 야간 이동 선택) 짐 및 귀환 시간표 점검.</div></div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">06:30 ~ 08:30</span><span class="slot-kind arch">새벽 체류 검증</span></div>
+                <div><b>후나야 스테이 새벽 기상 &amp; 조수 체감 기록:</b> 실제 후나야 개조 숙소에서 잠을 자며 수면과 건물 사이 거리감 체감.
+                  <div class="slot-focus">🔍 <b>거주 성능 체크:</b> 1층 선착장 천장 울림·파도 소리 감쇠, 겨울/여름 대비 단열 보강 창호, 편백 욕실·제습 공조의 수변 목조 주택 적용성 기록.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">08:45 ~ 09:45</span><span class="slot-kind food">조식·체크아웃</span></div>
+                <div><b>현지 생선 조식 후 숙소 세부 치수·가구 배치 스케치:</b> 좁고 긴(세장비 높은) 후나야 평면에 맞춘 빌트인 가구와 계단 배치 정리.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">10:00 ~ 12:30</span><span class="slot-kind arch">전망대 고지대 조감</span></div>
+                <div><b>미치노에키 후나야노사토 이네 전망대 등반 (도보 오르막 또는 버스 1정거장):</b> 해발 고지대 데크에서 만 전체를 내려다봅니다.
+                  <div class="slot-focus">🔍 <b>도시·배치 조감:</b> C자형 만곡을 따라 230여 채의 맞배지붕이 톱니바퀴처럼 맞물린 배치 패턴, 뒷산 임야와 해안 도로, 아오시마 섬의 일체화된 방풍·방파 지형 확인.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">12:45 ~ 14:30</span><span class="slot-kind food">전망대 중식·휴식</span></div>
+                <div><b>전망대 레스토랑(후나야 식당/아부라야 등) 중식 &amp; 토산품 자료 구입:</b> 이네초 보존지구 관련 소책자·엽서 등 아카이브 자료 확보.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">14:45 ~ 17:30</span><span class="slot-kind arch">서안 미탐방 구역</span></div>
+                <div><b>오후 하산 도보 &amp; 미촬영 골목·어구 창고 디테일 보완:</b> 1~3일차 동안 놓친 소규모 사당, 방화수조, 석축 배수로 및 어선 인양 윈치(권양기) 위치 확인.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">18:00 ~ 20:30</span><span class="slot-kind food">이네 마지막 밤·교토연계</span></div>
+                <div><b>이네초 최종 정리 (또는 오후 늦은 버스로 교토시내 이동 1박):</b> 5일차 항공 귀국 시각이 오전일 경우 4일차 16~17시 버스로 아마노하시다테를 거쳐 교토역 숙소로 미리 이동해 1박하는 일정으로 유연하게 배치합니다.</div>
+              </div>
+            </div>
+            <div class="day-planb">💡 <b>Plan B (숙박 배분 유연화):</b> 본 타임라인은 「이네 3박 + 교토 1박」 기준이며, 귀국 항공편이 저녁일 때는 이네 4박 후 Day 5 오전 귀환을, 오전 항공편일 때는 Day 4 오후 교토 이동(교토 1박)을 선택하세요.</div>
+            <div class="btn-row">
+              <a class="btn-ink" href="https://www.google.com/maps/search/?api=1&query=Michi-no-Eki+Funaya+no+Sato+Ine" target="_blank" rel="noopener">⛰️ 후나야노사토 전망대</a>
+              <a class="btn-ink outline" href="https://www.google.com/maps/search/?api=1&query=Funaya+Stay+Ine+Kyoto" target="_blank" rel="noopener">🏡 후나야 스테이 주변</a>
             </div>
           </article>
 
@@ -1303,14 +1606,44 @@
             <div class="day-card-head">
               <div class="day-badge-wrap">
                 <span class="day-num">DAY 5</span>
-                <strong style="font-size:14.5px;color:var(--ink-dark);">아침 디테일 보충 촬영 → 아마노하시다테 → 교토 복귀</strong>
+                <strong style="font-size:15px;color:var(--ink-dark);">아침 디테일 보충 촬영 → 아마노하시다테 경유 → 교토 비교·귀국</strong>
               </div>
-              <span class="tag-sepia">막차/환승 시간 엄수 귀환</span>
+              <span class="tag-sepia">막차·환승 시간 엄수 + 교토 마치야 비교</span>
+            </div>
+            <div class="day-meta-strip">
+              <span>🚌 이네→아마노하시다테 ~55분</span>
+              <span>· 🚆 교토 복귀 ~2h 10m</span>
+              <span>· 🏛️ 어촌 후나야 vs 도심 교마치야 대비</span>
             </div>
             <div class="slot-list">
-              <div class="slot-row"><div class="slot-time">08:30 ~ 10:30</div><div><b>오전 순광 디테일 보충:</b> 이네 정류장 인근 기와 처마, 석축 이끼·조수 흔적 및 미촬영 스팟 보완 기록.</div></div>
-              <div class="slot-row"><div class="slot-time">10:45 ~ 12:30</div><div><b>탄고카이리쿠 버스 탑승 → 아마노하시다테역:</b> 버스 배차 간격(40~60분)에 맞춰 최소 15분 전 정류장 대기. 아마노하시다테 뷰랜드 간단 조망(선택).</div></div>
-              <div class="slot-row"><div class="slot-time">13:30 ~ 16:30</div><div><b>교토역 복귀 및 교토 전통 목조(마치야) 대비 정리:</b> 교토 내륙 목조 상가(쿄마치야)와 어촌 후나야의 평면·환기·접도 조건 비교 후 일정 종료(귀국).</div></div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">08:15 ~ 09:45</span><span class="slot-kind arch">아침 순광 보충</span></div>
+                <div><b>오전 맑은 빛 디테일 최종 보충 촬영:</b> (이네 체류 기준) 이네 정류장~우체국 일대 석축 조수 흔적, 목조 처마 결구 및 미촬영 구역 마감.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">10:00 ~ 11:10</span><span class="slot-kind transit">탄고버스 → 아마노하시다테</span></div>
+                <div><b>이네 정류장 15분 전 대기 → 탄고카이리쿠 버스 승차 (약 55분):</b> 귀환 버스 시각표에 맞춰 출발.
+                  <div class="slot-focus">🔍 <b>버스 탑승 주의:</b> 주말·성수기에는 만석이나 도로 지체가 발생할 수 있으므로 교토행 특급 열차보다 최소 30분 이상 여유 있는 버스를 선택하세요.</div>
+                </div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">11:15 ~ 13:15</span><span class="slot-kind food">아마노하시다테 뷰랜드</span></div>
+                <div><b>아마노하시다테 뷰랜드 전망 리프트(선택) &amp; 점심 식사:</b> 하늘다리로 불리는 3.6km 모래사주 지형을 내려다보며 단고 반도의 해안 지형 특성과 이네만의 폐쇄형 지형을 비교.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">13:30 ~ 15:45</span><span class="slot-kind transit">교토역 복귀</span></div>
+                <div><b>아마노하시다테역 → JR 특급 「하시다테」 탑승 → 교토역 복귀:</b> 4박 5일간의 현장 사진·스케치·지출 영수증 백업 정리.</div>
+              </div>
+              <div class="slot-row">
+                <div class="slot-left"><span class="slot-time">16:00 ~ 18:30</span><span class="slot-kind arch">교토 마치야 비교·종료</span></div>
+                <div><b>교토 시내 전통 목조(교마치야) 대비 관찰 → 간사이 공항 이동/귀국:</b>
+                  <div class="slot-focus">🔍 <b>최종 비교 결론:</b> 교토 내륙의 「좁은 도로 전면 + 깊은 안마당(쓰보니와) 채광」 교마치야와 달리, 이네 후나야는 「도로 건너 본가 + 바다 직결 1층 차고」라는 어촌 특화 수직·이원 평면을 가짐을 정리하며 탐방 종료.</div>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <a class="btn-ink" href="https://www.tankai.jp/rosen_bus/" target="_blank" rel="noopener">🚌 탄고카이리쿠 귀환 버스 시간표</a>
+              <a class="btn-ink outline" href="https://www.google.com/maps/search/?api=1&query=Kyoto+Station" target="_blank" rel="noopener">🚆 교토역 위치 확인</a>
             </div>
           </article>
         </div>
@@ -1696,6 +2029,13 @@
       document.querySelectorAll('.day-card').forEach(card => {
         card.style.display = (day === 'all' || card.dataset.day === day) ? 'flex' : 'none';
       });
+    }
+
+    function updateSurvey() {
+      const boxes = Array.from(document.querySelectorAll('.survey-check input[type="checkbox"]'));
+      const done = boxes.filter(b => b.checked).length;
+      const badge = document.getElementById('surveyScore');
+      if (badge) badge.textContent = done + ' / ' + boxes.length + ' 완료';
     }
 
     // Touch swipe right/left page navigation
