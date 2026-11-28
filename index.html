@@ -958,6 +958,64 @@
       border: 1.4px solid var(--ink-line);
     }
 
+    /* Interactive Funaya Section Highlights & Reno Tabs (Page 2) */
+    .fn-zone {
+      cursor: pointer;
+      transition: opacity 0.16s ease, filter 0.16s ease;
+    }
+
+    .fn-zone:hover, .fn-zone.active {
+      filter: drop-shadow(0 0 2px rgba(140, 47, 29, 0.75));
+    }
+
+    .fn-zone.active .fn-hl {
+      stroke: var(--ink-rust);
+      stroke-width: 2.6;
+    }
+
+    .zone-detail-box {
+      margin-top: 8px;
+      border: 1.4px solid var(--ink-rust);
+      background: rgba(140, 47, 29, 0.08);
+      padding: 8px 10px;
+      font-size: 12px;
+      line-height: 1.52;
+    }
+
+    .reno-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 2px 0;
+    }
+
+    .reno-tab {
+      border: 1.4px solid var(--ink-line);
+      background: rgba(255, 249, 236, 0.72);
+      color: var(--ink-dark);
+      font-family: inherit;
+      font-size: 11.8px;
+      font-weight: 800;
+      padding: 7px 8px;
+      cursor: pointer;
+    }
+
+    .reno-tab.active {
+      background: var(--ink-teal);
+      border-color: var(--ink-teal);
+      color: #fff7ea;
+    }
+
+    .reno-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .reno-panel.active {
+      display: flex;
+    }
+
     /* Photo Guide Grid (Page 5) */
     .photo-guide-grid {
       display: grid;
@@ -1321,33 +1379,52 @@
             </div>
 
             <div class="blueprint-box">
-              <div class="blueprint-title">후나야(舟屋) 수직 단면 및 해안 지반 모식도</div>
-              <svg viewBox="0 0 360 198" width="100%" role="img" aria-label="후나야 1층 배 차고와 2층 주거 공간 수직 분리 단면도">
+              <div class="blueprint-title">후나야(舟屋) 인터랙티브 수직 단면도 (각 층을 클릭/호버하세요)</div>
+              <svg viewBox="0 0 360 198" width="100%" role="img" aria-label="후나야 1층 배 차고와 2층 주거 공간 클릭 가능한 수직 단면도">
                 <rect x="0" y="0" width="360" height="198" fill="#efe2ca"/>
-                <line x1="16" y1="68" x2="180" y2="24" stroke="#23170f" stroke-width="4"/>
-                <line x1="180" y1="24" x2="344" y2="68" stroke="#23170f" stroke-width="4"/>
-                <polygon points="34,64 180,27 326,64" fill="#4f3727"/>
-                <text x="180" y="51" text-anchor="middle" font-size="9.5" fill="#f7ecd9" font-weight="700">맞배 기와지붕(切り妻): 태풍·적설 배수 대응</text>
 
-                <rect x="52" y="64" width="256" height="44" fill="#dfbe92" stroke="#3a281b" stroke-width="1.6"/>
-                <text x="180" y="83" text-anchor="middle" font-size="11.5" fill="#23170f" font-weight="800">2F: 다다미 주거 · 건조 · 손님방 공간</text>
-                <text x="180" y="99" text-anchor="middle" font-size="9.2" fill="#5c4331">해풍 맞통풍 격자창(고시) · 본가(오모야)와 도로 너머 연계</text>
+                <g class="fn-zone active" data-zone="roof" onclick="selectFunayaZone('roof')" onmouseenter="selectFunayaZone('roof')">
+                  <line x1="16" y1="68" x2="180" y2="24" stroke="#23170f" stroke-width="4"/>
+                  <line x1="180" y1="24" x2="344" y2="68" stroke="#23170f" stroke-width="4"/>
+                  <polygon class="fn-hl" points="34,64 180,27 326,64" fill="#4f3727" stroke="#3a281b" stroke-width="1.2"/>
+                  <text x="180" y="51" text-anchor="middle" font-size="9.5" fill="#f7ecd9" font-weight="700">맞배 기와지붕(切り妻): 태풍·적설 배수 대응</text>
+                </g>
 
-                <rect x="52" y="108" width="256" height="46" fill="#caa679" stroke="#3a281b" stroke-width="1.6"/>
-                <line x1="68" y1="108" x2="68" y2="154" stroke="#3a281b" stroke-width="3.2"/>
-                <line x1="180" y1="108" x2="180" y2="114" stroke="#3a281b" stroke-width="2" opacity="0.45"/>
-                <line x1="180" y1="148" x2="180" y2="154" stroke="#3a281b" stroke-width="2" opacity="0.45"/>
-                <line x1="292" y1="108" x2="292" y2="154" stroke="#3a281b" stroke-width="3.2"/>
-                <text x="180" y="127" text-anchor="middle" font-size="11.5" fill="#23170f" font-weight="800">1F: 선착장(어선 차고) · 어구 작업실</text>
-                <text x="180" y="143" text-anchor="middle" font-size="9.2" fill="#3a281b">개방형 목조 기둥(밤나무/삼나무 토대) · 만을 향한 정면</text>
+                <g class="fn-zone" data-zone="f2" onclick="selectFunayaZone('f2')" onmouseenter="selectFunayaZone('f2')">
+                  <rect class="fn-hl" x="52" y="64" width="256" height="44" fill="#dfbe92" stroke="#3a281b" stroke-width="1.6"/>
+                  <text x="180" y="83" text-anchor="middle" font-size="11.5" fill="#23170f" font-weight="800">2F: 다다미 주거 · 건조 · 손님방 공간</text>
+                  <text x="180" y="99" text-anchor="middle" font-size="9.2" fill="#5c4331">해풍 맞통풍 격자창(고시) · 본가(오모야)와 도로 너머 연계</text>
+                </g>
 
-                <rect x="38" y="154" width="284" height="16" fill="#8b745d" stroke="#23170f" stroke-width="1.3"/>
-                <text x="180" y="165" text-anchor="middle" font-size="8.8" fill="#fff7ea" font-weight="700">조수간만 대응 석축 안벽 &amp; 경사 슬립웨이(배 인양 경사로)</text>
+                <g class="fn-zone" data-zone="f1" onclick="selectFunayaZone('f1')" onmouseenter="selectFunayaZone('f1')">
+                  <rect class="fn-hl" x="52" y="108" width="256" height="46" fill="#caa679" stroke="#3a281b" stroke-width="1.6"/>
+                  <line x1="68" y1="108" x2="68" y2="154" stroke="#3a281b" stroke-width="3.2"/>
+                  <line x1="180" y1="108" x2="180" y2="114" stroke="#3a281b" stroke-width="2" opacity="0.45"/>
+                  <line x1="180" y1="148" x2="180" y2="154" stroke="#3a281b" stroke-width="2" opacity="0.45"/>
+                  <line x1="292" y1="108" x2="292" y2="154" stroke="#3a281b" stroke-width="3.2"/>
+                  <text x="180" y="127" text-anchor="middle" font-size="11.5" fill="#23170f" font-weight="800">1F: 선착장(어선 차고) · 어구 작업실</text>
+                  <text x="180" y="143" text-anchor="middle" font-size="9.2" fill="#3a281b">개방형 목조 기둥(밤나무/삼나무 토대) · 만을 향한 정면</text>
+                </g>
+
+                <g class="fn-zone" data-zone="stone" onclick="selectFunayaZone('stone')" onmouseenter="selectFunayaZone('stone')">
+                  <rect class="fn-hl" x="38" y="154" width="284" height="16" fill="#8b745d" stroke="#23170f" stroke-width="1.3"/>
+                  <text x="180" y="165" text-anchor="middle" font-size="8.8" fill="#fff7ea" font-weight="700">조수간만 대응 석축 안벽 &amp; 경사 슬립웨이(배 인양 경사로)</text>
+                </g>
 
                 <path d="M0 174 Q 45 169 90 174 T 180 174 T 270 174 T 360 174 L 360 198 L 0 198 Z" fill="#1d5c5a" opacity="0.28"/>
                 <path d="M0 174 Q 45 169 90 174 T 180 174 T 270 174 T 360 174" fill="none" stroke="#1d5c5a" stroke-width="1.6"/>
                 <text x="180" y="190" text-anchor="middle" font-size="9.5" fill="#1d5c5a" font-weight="800">이네만(伊根湾) — 수면과 1층 선착장의 직접 연결</text>
               </svg>
+              <div class="pin-pills" aria-label="단면 영역 선택">
+                <button type="button" class="pin-pill active" data-zone="roof" onclick="selectFunayaZone('roof')">지붕 (맞배)</button>
+                <button type="button" class="pin-pill" data-zone="f2" onclick="selectFunayaZone('f2')">2F 다다미 주거</button>
+                <button type="button" class="pin-pill" data-zone="f1" onclick="selectFunayaZone('f1')">1F 선착장·토방</button>
+                <button type="button" class="pin-pill" data-zone="stone" onclick="selectFunayaZone('stone')">석축·조수 지반</button>
+              </div>
+              <div class="zone-detail-box" id="funayaZoneDetail">
+                <div style="font-weight:900;color:var(--ink-rust);margin-bottom:2px;" id="zoneTitle">▲ 맞배 기와지붕 (切り妻屋根)</div>
+                <div id="zoneSpec"><b>주요 자재:</b> 유약 흑색 기와(산인 지방 적설 대응 기와) + 소나무 서까래<br/><b>구조 수치·포인트:</b> 바다 방향으로 <b>약 1.0~1.2m 깊은 처마 돌출</b>을 두어 해풍·비바람이 2층 격자창과 1층 목조 보에 직접 들이치는 것을 막고, 좌우 가옥과 연접해 횡력을 분담합니다.</div>
+              </div>
             </div>
 
             <div class="arch-card">
@@ -1393,6 +1470,39 @@
                 </div>
               </div>
 
+              <!-- Transverse Site Section: Mountain -> Omoya -> Road -> Funaya -> Bay -->
+              <div class="blueprint-box">
+                <div class="blueprint-title">도로 축 기준 「산 ↔ 본가(오모야) ↔ 도로 ↔ 후나야 ↔ 이네만」 횡단 배치도</div>
+                <svg viewBox="0 0 420 142" width="100%" role="img" aria-label="도로를 사이에 둔 산쪽 오모야 본가와 바다쪽 후나야 횡단면 배치 개념도">
+                  <rect x="0" y="0" width="420" height="142" fill="#efe2ca"/>
+                  <!-- Mountain slope -->
+                  <polygon points="0,36 74,104 0,104" fill="#708264" opacity="0.52"/>
+                  <text x="26" y="88" text-anchor="middle" font-size="8.2" fill="#23170f" font-weight="800">배후 산지</text>
+                  <!-- Omoya Main House -->
+                  <polygon points="72,56 116,34 160,56" fill="#4f3727"/>
+                  <rect x="76" y="56" width="80" height="48" fill="#dfbe92" stroke="#23170f" stroke-width="1.4"/>
+                  <text x="116" y="77" text-anchor="middle" font-size="9.5" fill="#23170f" font-weight="900">오모야(주옥·본가)</text>
+                  <text x="116" y="92" text-anchor="middle" font-size="7.8" fill="#5c4331">주 생활·취사·신주단</text>
+                  <!-- Village Alley Road (4~5m) -->
+                  <rect x="156" y="98" width="52" height="10" fill="#a89074" stroke="#3a281b" stroke-width="1.1"/>
+                  <line x1="156" y1="68" x2="208" y2="68" stroke="#8c2f1d" stroke-width="1.3" stroke-dasharray="3,2"/>
+                  <text x="182" y="61" text-anchor="middle" font-size="8.2" fill="#8c2f1d" font-weight="900">마을 도로 (4~5m)</text>
+                  <text x="182" y="82" text-anchor="middle" font-size="7.5" fill="#5c4331">생활 축 분리</text>
+                  <!-- Funaya Building -->
+                  <polygon points="204,50 264,26 324,50" fill="#4f3727"/>
+                  <rect x="208" y="50" width="112" height="26" fill="#dfbe92" stroke="#23170f" stroke-width="1.4"/>
+                  <text x="264" y="66" text-anchor="middle" font-size="8.6" fill="#23170f" font-weight="800">2F: 객실·건조</text>
+                  <rect x="208" y="76" width="112" height="28" fill="#caa679" stroke="#23170f" stroke-width="1.4"/>
+                  <text x="264" y="93" text-anchor="middle" font-size="8.6" fill="#23170f" font-weight="800">1F: 어선 선착장</text>
+                  <!-- Stone Seawall + Slipway + Bay -->
+                  <polygon points="204,104 328,104 342,116 204,116" fill="#8b745d" stroke="#23170f" stroke-width="1.1"/>
+                  <path d="M324 108 Q 368 102 420 108 L 420 142 L 318 142 Z" fill="#1d5c5a" opacity="0.32"/>
+                  <path d="M324 108 Q 368 102 420 108" fill="none" stroke="#1d5c5a" stroke-width="1.6"/>
+                  <text x="372" y="128" text-anchor="middle" font-size="9.5" fill="#1d5c5a" font-weight="900">이네만 수면</text>
+                  <text x="210" y="133" text-anchor="middle" font-size="8.2" fill="#3a281b" font-weight="700">1필지 내륙형과 달리 도로를 사이에 두고 주거(본가)와 생업(후나야)이 한 쌍을 이룸</text>
+                </svg>
+              </div>
+
               <div class="btn-row">
                 <a class="btn-ink outline" href="https://www.google.com/maps/search/?api=1&query=Michi-no-Eki+Funaya+no+Sato+Ine" target="_blank" rel="noopener">📍 후나야노사토 공원 전망대 길찾기</a>
               </div>
@@ -1400,8 +1510,54 @@
 
             <article class="article-block">
               <div class="article-title-bar">
-                <h2>03. 무카이 주조 &amp; 주요 리노베이션 사례</h2>
-                <span class="tag-sepia">목조 재생 4대 포인트</span>
+                <h2>03. 전통 골조 보존 vs 현대 개조(리노베이션) 비교</h2>
+                <span class="tag-sepia">원형 vs 재생 탭 비교</span>
+              </div>
+
+              <!-- Interactive Tab Toggle Card: Original Fishermen's House vs Adaptive Reuse -->
+              <div class="blueprint-box">
+                <div class="blueprint-title">전통 어가 원형과 리노베이션(INE CAFE·후나야 스테이) 단면 변화 비교</div>
+                <div class="reno-tabs" role="tablist">
+                  <button type="button" class="reno-tab active" data-reno="orig" onclick="selectRenoTab('orig')">① 원형 어가 (전통 후나야)</button>
+                  <button type="button" class="reno-tab" data-reno="regen" onclick="selectRenoTab('regen')">② 재생 공간 (카페 · 스테이)</button>
+                </div>
+
+                <div class="reno-panel active" id="reno-orig">
+                  <svg viewBox="0 0 360 122" width="100%" role="img" aria-label="원형 후나야 1층 토방 어선 격납 및 폐쇄적 목재 판벽 모식도">
+                    <rect x="0" y="0" width="360" height="122" fill="#efe2ca"/>
+                    <polygon points="48,40 160,12 272,40" fill="#4f3727"/>
+                    <rect x="56" y="40" width="208" height="30" fill="#dfbe92" stroke="#23170f" stroke-width="1.4"/>
+                    <text x="160" y="59" text-anchor="middle" font-size="9.5" fill="#23170f" font-weight="800">2F: 다다미 주거 · 소토와리 목재 판벽(반폐쇄)</text>
+                    <rect x="56" y="70" width="208" height="36" fill="#bfa077" stroke="#23170f" stroke-width="1.4"/>
+                    <text x="160" y="88" text-anchor="middle" font-size="9.2" fill="#23170f" font-weight="800">1F: 토방·어선 격납(목선 1~2척) + 목조 기둥</text>
+                    <path d="M264 98 Q 312 92 360 98 L 360 122 L 264 122 Z" fill="#1d5c5a" opacity="0.3"/>
+                    <text x="312" y="113" text-anchor="middle" font-size="8.8" fill="#1d5c5a" font-weight="800">슬립웨이 직결</text>
+                  </svg>
+                  <div class="arch-card">
+                    <h3>⚓ 어업 기능 최우선 — 1층 토방·어선 차고 &amp; 목재 판벽</h3>
+                    <p><b>공간 특성:</b> 염분·태풍 차단을 위해 측면과 2층 외벽을 두꺼운 삼나무 판벽(소토와리)과 좁은 격자창으로 마감하고, 1층은 채광보다 배 인양·어구 건조 실용성에 집중한 반폐쇄 목조 구조입니다.</p>
+                  </div>
+                </div>
+
+                <div class="reno-panel" id="reno-regen">
+                  <svg viewBox="0 0 360 122" width="100%" role="img" aria-label="개조된 후나야 카페 및 스테이 트러스 보존 유리 커튼월 데크 모식도">
+                    <rect x="0" y="0" width="360" height="122" fill="#efe2ca"/>
+                    <polygon points="48,40 160,12 272,40" fill="#4f3727"/>
+                    <text x="160" y="32" text-anchor="middle" font-size="8.2" fill="#fff7ea" font-weight="700">맞배지붕 &amp; 목조 트러스 골조 보존</text>
+                    <rect x="56" y="40" width="208" height="30" fill="#dfbe92" stroke="#23170f" stroke-width="1.4"/>
+                    <text x="160" y="59" text-anchor="middle" font-size="9.5" fill="#23170f" font-weight="800">2F: 단열·방습 보강 객실 / 프라이빗 다이닝</text>
+                    <rect x="56" y="70" width="194" height="36" fill="#d9edf0" stroke="#1d5c5a" stroke-width="1.6"/>
+                    <rect x="250" y="72" width="14" height="34" fill="#63b4c4" stroke="#1d5c5a" stroke-width="1.4"/>
+                    <rect x="264" y="96" width="46" height="8" fill="#8c5a2b" stroke="#23170f" stroke-width="1.2"/>
+                    <text x="153" y="91" text-anchor="middle" font-size="9.2" fill="#1d5c5a" font-weight="900">1F: 고재 트러스 노출 + 대형 유리 커튼월</text>
+                    <text x="292" y="88" text-anchor="middle" font-size="7.8" fill="#8c2f1d" font-weight="900">목재 데크</text>
+                    <path d="M264 106 Q 312 100 360 106 L 360 122 L 264 122 Z" fill="#1d5c5a" opacity="0.3"/>
+                  </svg>
+                  <div class="arch-card olive">
+                    <h3>☕ 트러스 보존 + 해수면 개방 (INE CAFE · 후나야 비요리 · 스테이)</h3>
+                    <p><b>개조 포인트:</b> 지붕 맞배 비례와 기존 1층 보·기둥(목조 트러스)은 훼손 없이 보존하고, 바다 측 외벽만 <b>대형 픽스드 유리 커튼월과 캔틸레버 목재 데크</b>로 개방해 수면 반사광과 파노라마 조망을 극대화했습니다.</p>
+                  </div>
+                </div>
               </div>
 
               <div class="mini-split-rev">
@@ -1413,15 +1569,6 @@
                   <h3>🍶 무카이 주조 (向井酒造 · 1754년 창립)</h3>
                   <p>바다에 맞닿은 목조 양조실의 서까래와 통풍 목재 보를 보존해 고대 적미주 '이네만카이'를 빚는 산업 유산입니다. (시음 및 건축 답사 가능)</p>
                 </div>
-              </div>
-
-              <div class="arch-card olive">
-                <h3>☕ INE CAFE &amp; 후나야 비요리(舟屋日和)</h3>
-                <p>기존 1층 보트 차고의 노후 목재 트러스 골조는 그대로 노출하고, 바다를 향한 대형 픽스드 유리창과 데크 테라스를 삽입해 수면 반사광을 실내로 끌어들이는 상업 리노베이션의 대표 사례입니다.</p>
-              </div>
-              <div class="arch-card teal">
-                <h3>🏡 후나야 스테이 (전통 수상가옥 1동 대절 숙소)</h3>
-                <p>외관 기와·목재 격자 비례는 보존지구 규정에 맞춰 유지하면서, 내부 바닥 단열·방습층 보강 및 현대식 편백욕조·난방을 통합해 체류형 건축 경험을 제공합니다.</p>
               </div>
 
               <div class="btn-row">
@@ -2556,6 +2703,45 @@
         jpyEl.value = amount;
         convertJpy();
       }
+    }
+
+    const FUNAYA_ZONES = {
+      roof: {
+        title: '▲ 맞배 기와지붕 (切り妻屋根)',
+        spec: '<b>주요 자재:</b> 유약 흑색 기와(산인 지방 적설 대응 기와) + 소나무 서까래<br/><b>구조 수치·포인트:</b> 바다 방향으로 <b>약 1.0~1.2m 깊은 처마 돌출</b>을 두어 해풍·비바람이 2층 격자창과 1층 목조 보에 직접 들이치는 것을 막고, 좌우 가옥과 연접해 횡력을 분담합니다.'
+      },
+      f2: {
+        title: '▣ 2F 다다미 주거 · 건조 · 손님방 공간',
+        spec: '<b>주요 자재:</b> 내벽 회반죽·흙벽 + 외벽 삼나무 소토와리(가로 판자) + 목재 격자창(고시)<br/><b>구조 수치·포인트:</b> 천장고 <b>약 2.2~2.4m</b> 규모의 실용 층고를 유지하며, 산 쪽 마을 도로 너머의 오모야(본가)와 생활 동선이 이어지고 남북 맞통풍으로 어구·수확물을 건조합니다.'
+      },
+      f1: {
+        title: '⚓ 1F 선착장(어선 격납) · 토방 작업실',
+        spec: '<b>주요 자재:</b> 염해·습기에 강한 <b>밤나무(栗) · 삼나무(杉) 토대 및 기둥</b><br/><b>구조 수치·포인트:</b> 목선 1~2척이 진입하도록 정면 폭 <b>약 3.6~4.5m(2칸 경간)</b>을 기둥 없이 열거나 최소 기둥만 두고, 상부 굵은 보(하리)로 2층 하중을 지탱합니다.'
+      },
+      stone: {
+        title: '🪨 조수간만 대응 석축 안벽 & 경사 슬립웨이',
+        spec: '<b>주요 자재:</b> 현지 화강암·안산암 메쌓기 석축 + 경사형 콘크리트/목재 선양장(船揚げ場)<br/><b>구조 수치·포인트:</b> 일본해(동해) 연안 이네만의 <b>연평균 조수간만 차(약 30~50cm)</b>가 작다는 지형 특성을 활용해, 수면 바로 위 높이로 안벽을 쌓고 경사로로 배를 직접 끌어올립니다.'
+      }
+    };
+
+    function selectFunayaZone(zone) {
+      const info = FUNAYA_ZONES[zone];
+      if (!info) return;
+      document.querySelectorAll('.fn-zone, [data-zone]').forEach(el => {
+        el.classList.toggle('active', el.dataset.zone === zone);
+      });
+      document.getElementById('zoneTitle').textContent = info.title;
+      document.getElementById('zoneSpec').innerHTML = info.spec;
+    }
+
+    function selectRenoTab(tab) {
+      document.querySelectorAll('.reno-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.reno === tab);
+      });
+      const orig = document.getElementById('reno-orig');
+      const regen = document.getElementById('reno-regen');
+      if (orig) orig.classList.toggle('active', tab === 'orig');
+      if (regen) regen.classList.toggle('active', tab === 'regen');
     }
 
     function restoreLocalState() {
