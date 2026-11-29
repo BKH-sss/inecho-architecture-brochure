@@ -1872,22 +1872,6 @@
           </div>
         </div>
 
-        <!-- Interactive Field Survey Checklist -->
-        <div class="article-block">
-          <div class="article-title-bar">
-            <h2>📐 현장 건축 실측·기록 체크리스트 (터치하여 완료 표시)</h2>
-            <span class="tag-sepia" id="surveyScore">0 / 6 완료</span>
-          </div>
-          <div class="survey-check">
-            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 1층 어선 선착장 목재 기둥·석축 기초 접합부 스케치</label>
-            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 유람선에서 본 1층 아치 개구부·지붕 리듬 촬영</label>
-            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 마을 도로 너머 본가(오모야)와 후나야 배치 간격 확인</label>
-            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 무카이 주조 목조 트러스·해풍 통풍창 구조 기록</label>
-            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> INE CAFE 유리 커튼월·데크 리노베이션 접합 관찰</label>
-            <label class="check-item"><input type="checkbox" onchange="updateSurvey()" /> 미치노에키 전망대에서 아오시마 방파 배치 조감 촬영</label>
-          </div>
-        </div>
-
         <!-- Day Filter Buttons -->
         <div class="day-filter" aria-label="탐방 일차별 필터">
           <button type="button" class="day-pill active" onclick="filterDay('all', this)">전체 보기 (5일)</button>
@@ -2752,15 +2736,6 @@
       });
     }
 
-    function updateSurvey() {
-      const boxes = Array.from(document.querySelectorAll('.survey-check:not(.pack-check) input[type="checkbox"]'));
-      const state = boxes.map(b => b.checked);
-      const done = state.filter(Boolean).length;
-      const badge = document.getElementById('surveyScore');
-      if (badge) badge.textContent = done + ' / ' + boxes.length + ' 완료';
-      try { localStorage.setItem('inecho_survey_v1', JSON.stringify(state)); } catch (e) {}
-    }
-
     function updatePacking() {
       const boxes = Array.from(document.querySelectorAll('.pack-check input[type="checkbox"]'));
       const state = boxes.map(b => b.checked);
@@ -2898,11 +2873,6 @@
 
     function restoreLocalState() {
       try {
-        const s = JSON.parse(localStorage.getItem('inecho_survey_v1') || '[]');
-        const sBoxes = document.querySelectorAll('.survey-check:not(.pack-check) input[type="checkbox"]');
-        sBoxes.forEach((b, i) => { if (typeof s[i] === 'boolean') b.checked = s[i]; });
-        updateSurvey();
-
         const p = JSON.parse(localStorage.getItem('inecho_pack_v1') || '[]');
         const pBoxes = document.querySelectorAll('.pack-check input[type="checkbox"]');
         pBoxes.forEach((b, i) => { if (typeof p[i] === 'boolean') b.checked = p[i]; });
