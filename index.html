@@ -1210,7 +1210,7 @@
       cursor: default;
     }
 
-    /* Bottom 5-Page Dock */
+    /* Bottom 6-Page Dock */
     .tab-dock {
       position: fixed;
       bottom: 0;
@@ -1225,11 +1225,11 @@
     }
 
     .tab-dock-inner {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
     }
 
     .tab-link {
@@ -1242,9 +1242,10 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 5px 2px;
-      font-size: 10.6px;
+      padding: 5px 1px;
+      font-size: 9.8px;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
     }
 
@@ -1286,7 +1287,7 @@
         <span class="topbar-title serif-head">Ine-cho Chronicles · <span id="topPageLabel">표지 (실물 리플릿)</span></span>
       </div>
       <div class="topbar-controls">
-        <span class="page-counter" id="pageCounter">1 / 5</span>
+        <span class="page-counter" id="pageCounter">1 / 6</span>
         <button type="button" class="mini-arrow" id="topPrevBtn" onclick="prevPage()" aria-label="이전 화면">← 이전</button>
         <button type="button" class="mini-arrow" id="topNextBtn" onclick="nextPage()" aria-label="다음 화면">다음 →</button>
       </div>
@@ -1378,12 +1379,12 @@
           </p>
 
           <div class="cover-swipe-banner">
-            <div style="font-size:13px;font-weight:900;color:var(--ink-rust);">📖 웹 아카이브 확장 가이드 (총 5페이지)</div>
+            <div style="font-size:13px;font-weight:900;color:var(--ink-rust);">📖 웹 아카이브 확장 가이드 (총 6페이지)</div>
             <p style="font-size:12.2px;color:var(--ink-body);line-height:1.52;">
-              실물 브로셔에 담지 못한 상세 건축 단면과 개조 사례, <b>오전·오후 시간대별 4박 5일 일정</b>, <b>135만 원 세부 단가 산출표</b>, <b>원클릭 구글 맵·버스 시간표·한일 에티켓</b>을 오른쪽 넘기기(또는 아래 버튼/하단 탭)로 순서대로 확인하실 수 있습니다.
+              실물 브로셔에 담지 못한 상세 건축 단면과 개조 사례, <b>오전·오후 시간대별 4박 5일 일정(영업시간 검증)</b>, <b>135만 원 세부 단가 산출표</b>, <b>원클릭 구글 맵·출처·AI 활용 및 오류 검증 성찰</b>을 오른쪽 넘기기로 확인하실 수 있습니다.
             </p>
             <div class="arch-card teal" style="padding:7px 9px;font-size:11.8px;">
-              <b>탐방 수록 목차:</b> ① 표지(현재) → ② 전통 건축·개조 공간 → ③ 4박 5일 상세 타임라인 → ④ 135만 원 상세 예산표 → ⑤ 현지 실용툴 &amp; 에티켓
+              <b>탐방 수록 목차:</b> ① 표지(현재) → ② 전통 건축·개조 공간 → ③ 4박 5일 상세 타임라인 → ④ 135만 원 상세 예산표 → ⑤ 현지 실용툴·출처 → ⑥ 평가 기준 · AI 활용 · 성찰
             </div>
             <button type="button" class="turn-btn" onclick="nextPage()" style="width:100%;">
               오른쪽으로 넘겨 「② 전통 건축 심층 해설」 보기 →
@@ -2017,48 +2018,48 @@
             <div class="day-card-head">
               <div class="day-badge-wrap">
                 <span class="day-num">DAY 3</span>
-                <strong style="font-size:15px;color:var(--ink-dark);">공개 후나야 내부 실측 &amp; 무카이 주조·현대 리노베이션 비교</strong>
+                <strong style="font-size:15px;color:var(--ink-dark);">무카이 주조(09:00 오픈) → 공개 후나야(11:00 오픈) · 현대 수변 공간</strong>
               </div>
-              <span class="tag-sepia">원형 보존 vs 현대 재생 심층 분석</span>
+              <span class="tag-sepia">실제 영업시간 맞춤 동선 · 휴무일 회피</span>
             </div>
             <div class="day-meta-strip">
-              <span>📐 내부 구조·목조 결구 집중일</span>
-              <span>· 🚶 도보 약 4.5km (히라타~가메야마 밀집구간)</span>
-              <span>· 🍶 무카이 주조 + INE CAFE 연계</span>
+              <span>📐 목조 양조장 + 내부 실측 집중일</span>
+              <span>· 🚶 도보 약 4.5km (히라타 집중구간)</span>
+              <span>· ⏰ 주조 점심휴게(12~13시)·공개가옥 11시 오픈 반영</span>
             </div>
             <div class="slot-list">
               <div class="slot-row">
-                <div class="slot-left"><span class="slot-time">09:00 ~ 10:30</span><span class="slot-kind arch">내부 공개 가옥</span></div>
-                <div><b>공개 후나야 내부 견학 (고야마 가옥/공개 민가 2곳 비교):</b> 정식 공개 허가된 후나야에 입장(입장료/보존 협력금 소액 현금 지참).
-                  <div class="slot-focus">🔍 <b>내부 실측 포인트:</b> 1층 보트 정박 공간의 기둥 간격(약 3.6~4.5m 경간), 천장 어구 걸이 보, 2층 다다미방으로 오르는 가파른 목조 계단 위치와 해풍 통풍 동선.</div>
+                <div class="slot-left"><span class="slot-time">09:00 ~ 10:45</span><span class="slot-kind arch">무카이 주조 답사</span></div>
+                <div><b>무카이 주조(向井酒造 · 09:00~12:00 / 목요일 휴무) 오전 답사:</b> 오전 개점 시간에 맞춰 먼저 방문해 12:00~13:00 점심 휴게 시간을 피합니다.
+                  <div class="slot-focus">🔍 <b>산업 유산 포인트:</b> 1754년 창립 목조 양조실의 굵은 보와 흙벽·나무판자 벽체가 여름 해풍을 조절해 발효 온도를 유지하는 전통 환경 조절 기법.</div>
                 </div>
               </div>
               <div class="slot-row">
-                <div class="slot-left"><span class="slot-time">10:45 ~ 12:15</span><span class="slot-kind arch">무카이 주조 답사</span></div>
-                <div><b>무카이 주조(向井酒造 · 1754년 창립) 건축 답사 및 시음:</b> 바다 바로 옆 양조장의 공간 구성을 살핍니다.
-                  <div class="slot-focus">🔍 <b>산업 유산 포인트:</b> 양조장 1층의 두꺼운 목조 보와 흙벽·나무판자 벽체가 여름 해풍을 조절해 발효 온도를 유지하는 전통 환경 조절 기법.</div>
+                <div class="slot-left"><span class="slot-time">11:00 ~ 12:15</span><span class="slot-kind arch">내부 공개 가옥</span></div>
+                <div><b>공개 후나야 내부 견학 (고요마루 幸洋丸 · 요라쿠 11:00 개방):</b> 고요마루(평일 11:00~16:00, 주말 10:00~17:00, 수휴무 · 성인 200엔) 또는 요라쿠(11:00~15:00 · 500엔) 개방 시각에 맞춰 정식 입장합니다.
+                  <div class="slot-focus">🔍 <b>내부 실측 포인트:</b> 1층 보트 정박 공간의 기둥 경간(약 3.6~4.5m), 천장 어구 걸이 보, 2층 다다미방으로 오르는 목조 계단 동선과 해풍 맞통풍 확인.</div>
                 </div>
               </div>
               <div class="slot-row">
                 <div class="slot-left"><span class="slot-time">12:20 ~ 13:45</span><span class="slot-kind food">중식 (와다츠미/식당)</span></div>
-                <div><b>후나야 비요리 내 식당(해궁) 또는 마을 전통 식당 중식:</b> 해안 개조 식당의 실내 목조 노출 천장과 바다 조망 좌석 배치 체험.</div>
+                <div><b>후나야 비요리 내 식당(해궁) 또는 마을 식당 중식:</b> 수변 조망 좌석 배치와 해안 목조 데크 연계 방식 관찰.</div>
               </div>
               <div class="slot-row">
-                <div class="slot-left"><span class="slot-time">14:00 ~ 16:30</span><span class="slot-kind arch">리노베이션 분석</span></div>
-                <div><b>후나야 비요리(舟屋日和) · INE CAFE 공간 재해석 분석:</b> 전통 후나야 양식과 수변 목조 어휘를 모티브로 현대적으로 재해석한 관광교류시설(2017년 개관, 히라타 593-1)을 세밀히 관찰합니다.
+                <div class="slot-left"><span class="slot-time">14:00 ~ 16:30</span><span class="slot-kind arch">현대 수변 공간</span></div>
+                <div><b>후나야 비요리 · INE CAFE (평일 10:30~17:00 · 수휴무) 공간 분석:</b> 2017년 개관 관광교류시설(히라타 593-1)에서 전통 후나야 양식과 수변 목조 어휘가 현대적으로 재해석된 디테일을 살핍니다.
                   <div class="slot-focus">🔍 <b>재해석 디테일 포인트:</b> ① 맞배 지붕·목조 골조 어휘 계승 + 수면 쪽 대형 유리 개구부, ② 바다 위로 뻗은 수변 목재 데크, ③ 습기·염해를 고려한 내외장 마감재 선택.</div>
                 </div>
               </div>
               <div class="slot-row">
                 <div class="slot-left"><span class="slot-time">16:45 ~ 18:15</span><span class="slot-kind arch">전건지구 규정 비교</span></div>
-                <div><b>신축·개보수 주택 vs 원형 고택 외관 비교 워킹:</b> 보존지구 내 신축/대수선 시 의무 적용되는 경사 지붕·목재 루버·저채도 외장재 가이드라인 실제 적용 사례 확인.</div>
+                <div><b>신축·개보수 주택 vs 원형 고택 외관 비교 워킹:</b> 보존지구 내 신축/대수선 시 적용되는 경사 지붕·목재 루버·저채도 외장재 가이드라인 실제 적용 사례 확인.</div>
               </div>
               <div class="slot-row">
                 <div class="slot-left"><span class="slot-time">18:30 ~ 20:30</span><span class="slot-kind food">석식·체크</span></div>
-                <div><b>이네 현지 석식 &amp; 후나야 스테이 체크인 준비:</b> 4일차 체류형 숙박(후나야 스테이) 이동 전 야간 조명 연출 비교 촬영.</div>
+                <div><b>이네 현지 석식 &amp; 후나야 스테이 체크인(입실 16:00~):</b> 기존 후나야를 리노베이션한 숙소에 투숙하며 밤 조명 연출 비교 촬영.</div>
               </div>
             </div>
-            <div class="day-planb">💡 <b>Plan B (무카이 주조·INE CAFE 휴무일 대비):</b> 수요일 등 비정기 휴무가 있을 수 있으므로, 출발 1주 전 공식 인스타그램/관광협회 휴무 공지를 확인하고 필요 시 DAY 2 오후와 DAY 3 일정을 서로 맞바꾸세요.</div>
+            <div class="day-planb">💡 <b>Plan B (수·목 휴무일 교차 회피):</b> 고요마루·INE CAFE는 <b>수요일</b>, 무카이 주조는 <b>목요일</b>이 정기휴무입니다. 따라서 이네 체류 일정 중 DAY 3이 수/목요일과 겹치지 않도록 DAY 2·DAY 4와 순서를 맞교환하면 전 스팟 100% 방문 가능합니다.</div>
             <div class="btn-row">
               <a class="btn-ink teal" href="https://www.google.com/maps/search/?api=1&query=Mukai+Shuzo+Ine" target="_blank" rel="noopener">🍶 무카이 주조</a>
               <a class="btn-ink" href="https://www.google.com/maps/search/?api=1&query=INE+CAFE+Kyoto" target="_blank" rel="noopener">☕ INE CAFE · 후나야 비요리</a>
@@ -2162,6 +2163,52 @@
             </div>
           </article>
         </div>
+
+        <!-- Verified Operating Hours Table on Page 3 -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>⏰ 주요 답사 거점 실제 영업시간 · 정기휴무 · 요금 검증표</h2>
+            <span class="tag-teal">공식 안내 기준 현실성 검증</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th>거점명</th>
+                  <th>영업시간 / 운항시간</th>
+                  <th>휴무 / 요금 및 주의</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>이네만 유람선</td>
+                  <td>09:00 ~ 16:00 (매시 00·30분, 25분 소요)</td>
+                  <td>연중무휴 (악천후 결항 주의 · 丹海버스 연계)</td>
+                </tr>
+                <tr>
+                  <td>무카이 주조</td>
+                  <td>09:00 ~ 12:00 / 13:00 ~ 17:00</td>
+                  <td><b>목요일 휴무</b> · 12~13시 점심 휴게</td>
+                </tr>
+                <tr>
+                  <td>고요마루(공개 후나야)</td>
+                  <td>평일 11:00 ~ 16:00 / 주말 10:00 ~ 17:00</td>
+                  <td><b>수요일 휴무</b> · 성인 200엔(현금)</td>
+                </tr>
+                <tr>
+                  <td>INE CAFE (후나야 비요리)</td>
+                  <td>평일 10:30 ~ 17:00 / 주말 10:30 ~ 17:30</td>
+                  <td><b>수요일 휴무</b> (L.O. 마감 30분 전)</td>
+                </tr>
+                <tr>
+                  <td>미치노에키 전망대</td>
+                  <td>관내 시설 09:00 ~ 17:00 (전망 야외 24시간)</td>
+                  <td><b>화요일 휴관</b> · 식당 후나야 10:00~17:00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
 
         <div class="page-turn-bar">
           <button type="button" class="turn-btn prev" onclick="prevPage()">← ② 전통 건축 해설로</button>
@@ -2584,6 +2631,165 @@
 
         <div class="page-turn-bar">
           <button type="button" class="turn-btn prev" onclick="prevPage()">← ④ 예산 배분 상세표로</button>
+          <button type="button" class="turn-btn" onclick="nextPage()">다음: ⑥ 평가 기준 6대 항목 · AI 성찰 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: EVALUATION RUBRIC, AI TOOL LOG, FACT-CHECK & REFLECTION       -->
+    <!-- ===================================================================== -->
+    <section class="book-page" data-page="6" data-hash="rubric" data-title="평가 기준 · AI 활용 및 성찰">
+      <div class="chapter-spread" id="sec-rubric">
+        <div class="chapter-header-box">
+          <div>
+            <div class="chapter-num">CHAPTER 06 · EVALUATION RUBRIC &amp; AI REFLECTION</div>
+            <h1 class="chapter-title">6대 평가 기준 · AI 활용 내역 · 오류 검증 · 제작 성찰</h1>
+            <p class="chapter-lead">과제 평가 기준(①~⑥) 각각을 어떻게 충족했는지, 어떤 AI 도구를 어디에 쓰고 어떤 오류를 공식 출처로 바로잡았는지 투명하게 정리했습니다.</p>
+          </div>
+          <span class="tag-sepia">평가 기준 6항목 · 100% 증빙</span>
+        </div>
+
+        <!-- 1. 6-Criteria Mapping Table -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>01. 평가 기준 6대 항목별 프로젝트 대응 매트릭스</h2>
+            <span class="tag-teal">5점 만점 기준 자가 점검</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th>평가 항목</th>
+                  <th>평가 핵심 질문</th>
+                  <th>본 브로셔 · 웹 아카이브 구현 근거</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>① 주제의 참신성</td>
+                  <td>그 도시만의 매력을 새로운 관점으로 담았는가</td>
+                  <td>일반 관광 나열이 아닌 <b>「후나야 수직·이원 목조 건축, 소조수(30~50cm) 석축 지반, 교토 교마치야 대비, 현대 재생 공간」</b>이라는 건축 답사 관점으로 이네초를 재해석(1·2P).</td>
+                </tr>
+                <tr>
+                  <td>② AI 도구 활용</td>
+                  <td>목적에 맞는 AI 도구를 골라 쓰고 사용 내역을 밝혔는가</td>
+                  <td>조사(웹 검색·공식문서 대조), 번역(한/일 에티켓·회화), 이미지(창작 일러스트·SVG 도면), 동선·웹 구현에 도구별 역할을 분리 활용하고 아래 02번에 전 내역 공개.</td>
+                </tr>
+                <tr>
+                  <td>③ 오류 확인</td>
+                  <td>AI 정보를 공식 사이트 등으로 확인하고 출처를 밝혔는가</td>
+                  <td><b>문화청·이네초 행정청·관광협회·탄고교통·무카이 주조·후나야 비요리</b> 등 8종 출처를 직접 검증해 시설 성격·도메인·개방시각 오류를 실제 수정하고 03번·5P 출처란에 기록.</td>
+                </tr>
+                <tr>
+                  <td>④ 여행의 현실성</td>
+                  <td>동선·이동시간·비용·영업시간이 실제로 가능한가</td>
+                  <td>교토→아마노하시다테(2h10m)→탄고버스(55~60m, 배차 40~60분) 연계, <b>1,350,000원</b> 1원 단위 예산표(4P), <b>주요 스팟 실제 영업시간·수/목/화 휴무 회피(3P)</b> 반영.</td>
+                </tr>
+                <tr>
+                  <td>⑤ PPT·매체 가독성</td>
+                  <td>글자 크기, 글·이미지 균형이 적절하고 한눈에 읽히는가</td>
+                  <td>실물 3단 트라이폴드 인쇄물 + QR 연계 6페이지 오프라인 웹 아카이브를 분리해 정보 과밀을 피하고 SVG 단면도·만곡 지도·도넛 차트로 직관적 가독성 확보.</td>
+                </tr>
+                <tr>
+                  <td>⑥ 성찰</td>
+                  <td>제작 과정과 AI 활용에서 배운 점·한계를 돌아보았는가</td>
+                  <td>AI 할루시네이션(시설 성격·도메인 혼동)과 시골 어촌의 점심휴게·교차휴무·현금결제 등 현장 변수 검증의 필요성을 아래 04번 성찰 카드에 구체적으로 회고.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 2. Purpose-Driven AI Tool Log -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>02. 목적별 AI 도구 활용 내역 공개 (② AI 도구 활용)</h2>
+            <span class="tag-sepia">조사 · 번역 · 이미지 · 동선/구현</span>
+          </div>
+          <div class="photo-guide-grid">
+            <div class="arch-card">
+              <h3>🔎 조사 &amp; 1차 자료 대조</h3>
+              <p><b>활용 목적:</b> 이네우라 보존지구 지정 이력, 버스·유람선 배차, 주요 건축물 영업시간 수집.<br/><b>검증 방식:</b> AI 요약만 쓰지 않고 웹 검색으로 일본어 1차 공식 도메인(<code>bunka.go.jp</code>·<code>ine-kankou.jp</code>·<code>tankai.jp</code>)을 직접 교차 확인.</p>
+            </div>
+            <div class="arch-card teal">
+              <h3>🈺 번역 &amp; 현지 에티켓 감수</h3>
+              <p><b>활용 목적:</b> 일본어 관광 매너 원문 해석 및 5대 에티켓 한·일 병기, 현장 질문용 일본어 4종 작성.<br/><b>특징:</b> 사유지 침입 금지(私有地立入厳禁), 버스 막차·외관 촬영 허가 등 실사용 정중 표현 검수.</p>
+            </div>
+            <div class="arch-card olive">
+              <h3>🎨 이미지 &amp; 건축 도면 제작</h3>
+              <p><b>활용 목적:</b> 실물 인쇄용 사진(Trip.com·쇼쿠닌닷컴 출처 명시)과 별도로 웹 오프라인용 빈티지 일러스트 3종 AI 생성 + 건축 단면·횡단·만곡 지도·예산 도넛 SVG 6종 코드 설계.</p>
+            </div>
+            <div class="arch-card">
+              <h3>🧭 동선·예산 &amp; 웹 구현</h3>
+              <p><b>활용 목적:</b> 4박 5일 시간대별 일정 구조화, 1,350,000원 예산 1원 단위 검산, 통신 취약 해안가에서도 즉시 열리는 단일 <code>index.html</code> + 고해상도 QR PNG 패키지 빌드.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Error Verification & Official Correction Log -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>03. AI 오류 발견 및 공식 출처 교차 검증 기록 (③ 오류 확인)</h2>
+            <span class="tag-teal">초안 오류 → 공식 확인 → 실제 수정</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th>점검 항목</th>
+                  <th>초안/AI 생성 시 오류·누락</th>
+                  <th>공식 사이트 확인 내용 및 최종 수정 결과</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>후나야 비요리 · INE CAFE 성격</td>
+                  <td>초기에 「기존 1층 보트 차고를 리노베이션한 카페」로 혼동해 서술</td>
+                  <td><a href="https://funayabiyori.com/" target="_blank" rel="noopener"><b>공식 사이트(funayabiyori.com)</b></a> 확인 결과 <b>2017년 개관(히라타 593-1)한 후나야 양식 모티브 신축 복합시설</b>임 → 기존 가옥 개조(후나야 스테이)와 명확히 구분 수정.</td>
+                </tr>
+                <tr>
+                  <td>관광협회 공식 URL 도메인</td>
+                  <td>유사 도메인(<code>inewan.com</code>)으로 초기 버튼 링크 연결</td>
+                  <td><a href="https://www.ine-kankou.jp/" target="_blank" rel="noopener"><b>이네초 관광협회(ine-kankou.jp)</b></a>가 공식 도메인임을 검증해 링크 전면 교정 및 공식 사유지·촬영 수칙 출처 연결.</td>
+                </tr>
+                <tr>
+                  <td>DAY 3 오픈 시각 · 점심 휴게 충돌</td>
+                  <td>초안에 공개 후나야 견학을 09:00, 무카이 주조를 10:45~12:15로 배정</td>
+                  <td><b>고요마루 11:00 오픈(수휴무, 200엔)</b> 및 <b>무카이 주조 12~13시 점심 휴게(목휴무)</b> 공식 정보 확인 후 → <b>09:00 무카이 주조 → 11:00 고요마루</b>로 현실 일정 재배치.</td>
+                </tr>
+                <tr>
+                  <td>지정 연도·면적·유람선 배차</td>
+                  <td>단순 '2005년 지정 · 30분 간격' 수준의 개략 표기</td>
+                  <td>문화청 <b>2005.07.22 어촌 최초 선정(약 310.2ha)</b>, 탄고교통 유람선 <b>09:00~16:00 매시 00·30분(약 25분 소요)</b> 정확히 검증 후 명기.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 4. Honest Reflection -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>04. 제작 과정 및 AI 활용 성찰 (⑥ 성찰)</h2>
+            <span class="tag-sepia">배운 점과 한계 돌아보기</span>
+          </div>
+          <div class="two-col-desktop">
+            <div class="arch-card olive">
+              <h3>🌱 AI 활용을 통해 배운 점 (시너지)</h3>
+              <p><b>① 1차 자료 구조화와 시각화 속도:</b> 방대한 일본어 보존지구 자료와 버스 노선 정보를 4박 5일 일정·예산표·건축 SVG 단면도로 빠르게 구조화하고, 통신 불량 해안가에서도 작동하는 단일 HTML 웹 아카이브까지 완성할 수 있었습니다.<br/>
+              <b>② 매체 역할 분담 설계:</b> 실물 3단 종이 브로셔에는 핵심 인상과 QR만 압축해 가독성을 높이고, QR로 이어지는 웹에는 인터랙티브 지도·단면 하이라이트·환율 계산기·출처 색인을 배치해 <b>종이와 디지털의 장점</b>을 결합했습니다.</p>
+            </div>
+            <div class="arch-card">
+              <h3>⚠️ 확인한 AI의 한계와 느낀 점</h3>
+              <p><b>① 그럴듯한 혼합 오류(할루시네이션):</b> AI는 "전통 후나야 느낌의 신축 카페"를 "기존 후나야 리노베이션"으로 단정하거나 비공식 URL을 연결하는 경향이 있어, <b>1차 공식 홈페이지 대조 없이는 팩트 오류를 그대로 발표할 위험</b>이 컸습니다.<br/>
+              <b>② 소도시 현장 변수의 복잡성:</b> 대도시와 달리 이네초는 배차(40~60분), 점심 휴게(12~13시), 요일별 교차 휴무(화·수·목), 현금 전용 결제 같은 제약이 많아, <b>실제 여행 가능한 일정을 짜려면 제작자의 Plan B 설계와 직접 검수</b>가 반드시 필요함을 깨달았습니다.</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="page-turn-bar">
+          <button type="button" class="turn-btn prev" onclick="prevPage()">← ⑤ 실용툴·에티켓·출처로</button>
           <button type="button" class="turn-btn" onclick="goToPage(1)">↺ ① 처음 표지로 돌아가기</button>
         </div>
       </div>
@@ -2591,8 +2797,8 @@
 
   </main>
 
-  <!-- 5-Chapter Sticky Navigation Dock -->
-  <nav class="tab-dock" aria-label="브로셔 5단계 페이지 이동">
+  <!-- 6-Chapter Sticky Navigation Dock -->
+  <nav class="tab-dock" aria-label="브로셔 6단계 페이지 이동">
     <div class="tab-dock-inner">
       <button type="button" class="tab-link active" data-go="1" onclick="goToPage(1)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -2604,15 +2810,19 @@
       </button>
       <button type="button" class="tab-link" data-go="3" onclick="goToPage(3)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-        <span>3.탐방일정</span>
+        <span>3.일정</span>
       </button>
       <button type="button" class="tab-link" data-go="4" onclick="goToPage(4)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h6M12 7v10"/></svg>
-        <span>4.예산배분</span>
+        <span>4.예산</span>
       </button>
       <button type="button" class="tab-link" data-go="5" onclick="goToPage(5)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-        <span>5.실용·에티켓</span>
+        <span>5.실용·출처</span>
+      </button>
+      <button type="button" class="tab-link" data-go="6" onclick="goToPage(6)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>6.평가·성찰</span>
       </button>
     </div>
   </nav>
