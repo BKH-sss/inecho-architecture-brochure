@@ -1210,7 +1210,7 @@
       cursor: default;
     }
 
-    /* Bottom 5-Page Dock */
+    /* Bottom 6-Page Dock */
     .tab-dock {
       position: fixed;
       bottom: 0;
@@ -1225,11 +1225,11 @@
     }
 
     .tab-dock-inner {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 3px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 2px;
     }
 
     .tab-link {
@@ -1242,8 +1242,8 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      padding: 5px 2px;
-      font-size: 10.6px;
+      padding: 5px 1px;
+      font-size: 9.8px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -1287,7 +1287,7 @@
         <span class="topbar-title serif-head">Ine-cho Chronicles · <span id="topPageLabel">표지 (실물 리플릿)</span></span>
       </div>
       <div class="topbar-controls">
-        <span class="page-counter" id="pageCounter">1 / 5</span>
+        <span class="page-counter" id="pageCounter">1 / 6</span>
         <button type="button" class="mini-arrow" id="topPrevBtn" onclick="prevPage()" aria-label="이전 화면">← 이전</button>
         <button type="button" class="mini-arrow" id="topNextBtn" onclick="nextPage()" aria-label="다음 화면">다음 →</button>
       </div>
@@ -1379,12 +1379,12 @@
           </p>
 
           <div class="cover-swipe-banner">
-            <div style="font-size:13px;font-weight:900;color:var(--ink-rust);">📖 웹 아카이브 확장 가이드 (총 5페이지)</div>
+            <div style="font-size:13px;font-weight:900;color:var(--ink-rust);">📖 웹 아카이브 확장 가이드 (총 6페이지)</div>
             <p style="font-size:12.2px;color:var(--ink-body);line-height:1.52;">
-              실물 브로셔에 담지 못한 상세 건축 단면과 개조 사례, <b>오전·오후 시간대별 4박 5일 일정(영업시간 검증)</b>, <b>135만 원 세부 단가 산출표</b>, <b>원클릭 구글 맵·버스 시간표·한일 에티켓·공식 출처</b>를 오른쪽 넘기기로 확인하실 수 있습니다.
+              실물 브로셔에 담지 못한 상세 건축 단면과 개조 사례, <b>오전·오후 시간대별 4박 5일 일정(영업시간 검증)</b>, <b>135만 원 세부 단가 산출표</b>, <b>원클릭 구글 맵·공식 출처</b>, 그리고 <b>프롬프트·AI 활용 내역·제작 도구·성찰</b>을 오른쪽 넘기기로 확인하실 수 있습니다.
             </p>
             <div class="arch-card teal" style="padding:7px 9px;font-size:11.8px;">
-              <b>탐방 수록 목차:</b> ① 표지(현재) → ② 전통 건축·개조 공간 → ③ 4박 5일 상세 타임라인 → ④ 135만 원 상세 예산표 → ⑤ 현지 실용툴 · 에티켓 · 출처
+              <b>탐방 수록 목차:</b> ① 표지(현재) → ② 전통 건축·개조 공간 → ③ 4박 5일 상세 타임라인 → ④ 135만 원 상세 예산표 → ⑤ 현지 실용툴 · 에티켓 · 출처 → ⑥ 프롬프트 · AI 활용 · 제작 도구 · 성찰
             </div>
             <button type="button" class="turn-btn" onclick="nextPage()" style="width:100%;">
               오른쪽으로 넘겨 「② 전통 건축 심층 해설」 보기 →
@@ -2611,20 +2611,138 @@
           <div class="cite-note">
             <b>도판 · 사진 · 수치 · 예산 고지:</b> 웹 아카이브의 [Fig 1]~[Fig 3] 일러스트와 건축 단면·배치·이네만 지도 SVG 도면 6종은 자체 제작된 시각 아카이브이며, <b>실물 인쇄 브로셔에 사용된 현장 사진</b>은 위 [7] Trip.com 트립 모먼트 및 [8] 쇼쿠닌닷컴 게시물의 사진 자료를 인용·명기했습니다. 기재된 예산(총 1,350,000원)·환율 계산기 기본값(100엔=900원)·건축 참고 수치(처마·경간·조수간만 약 30~50cm 등)는 2026년 답사 기획 및 문헌 기준 참고치입니다.
           </div>
-          <div class="two-col-desktop" style="margin-top:6px;">
+        </article>
+
+        <div class="page-turn-bar">
+          <button type="button" class="turn-btn prev" onclick="prevPage()">← ④ 예산 배분 상세표로</button>
+          <button type="button" class="turn-btn" onclick="nextPage()">다음: ⑥ 프롬프트 · AI 활용 · 제작 도구 · 성찰 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: PROMPT -> AI USAGE LOG -> PRODUCTION TOOLS -> REFLECTION      -->
+    <!-- ===================================================================== -->
+    <section class="book-page" data-page="6" data-hash="making" data-title="프롬프트 · AI 활용 · 제작 도구 · 성찰">
+      <div class="chapter-spread" id="sec-making">
+        <div class="chapter-header-box">
+          <div>
+            <div class="chapter-num">CHAPTER 06 · PROMPT · AI WORKFLOW · TOOLS · REFLECTION</div>
+            <h1 class="chapter-title">프롬프트 · AI 활용 내역 · 제작 도구 · 성찰</h1>
+            <p class="chapter-lead">이네초 건축 탐방 브로셔와 웹 아카이브를 기획·제작하며 사용한 실제 프롬프트 설계 흐름, 목적별 AI 활용 내역, 제작 도구 스택 및 성찰 기록입니다.</p>
+          </div>
+          <span class="tag-sepia">제작 기록 아카이브</span>
+        </div>
+
+        <!-- 01. PROMPT -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>01. 프롬프트 설계 및 단계별 고도화 내역</h2>
+            <span class="tag-teal">목적 중심 4단계 프롬프트</span>
+          </div>
+          <div class="photo-guide-grid">
+            <div class="arch-card">
+              <h3>Step 1 · 주제·아키텍처 뼈대 프롬프트</h3>
+              <p><b>지시 핵심:</b> “교토 이네초(후나야)를 기준으로 건축 탐방 콘셉트의 모바일 HTML 브로셔(4박 5일·예산 135만 원·단일 파일 오프라인 작동·GitHub Pages &amp; 고해상도 QR 코드)를 설계하라.”<br/><b>의도:</b> 일반 관광 요약이 아닌 건축 구조·지반·재생 사례 중심으로 초점을 고정하고 통신 취약 해안 환경에서도 열리게 설계.</p>
+            </div>
             <div class="arch-card teal">
-              <h3>🤖 제작 도구 및 AI 활용 내역 (Colophon)</h3>
-              <p><b>조사·검증:</b> 웹 검색 및 일본어 1차 공식 사이트(문화청·이네초·탄고교통) 교차 대조 / <b>번역:</b> 한·일 관람 에티켓 5조 및 현장 질문 일본어 4종 검수 / <b>시각 도판:</b> 웹용 일러스트 3종 생성 + 건축 단면·지도·예산 SVG 6종 구현 / <b>동선·매체:</b> 오프라인 단일 <code>index.html</code> 및 발표용 PPTX·QR 자산 제작.</p>
+              <h3>Step 2 · 실물×웹 분리 및 책자형 UX 프롬프트</h3>
+              <p><b>지시 핵심:</b> “실물 인쇄 브로셔와 QR 웹 아카이브를 분리하고, 첫 화면은 빈티지 크라프트 표지를 유지하되 오른쪽 넘기기로 전통 건축 → 상세 타임라인 → 예산 배분 → 실용툴 순으로 전개하라.”<br/><b>의도:</b> 종이 지면에는 QR과 핵심 인상만 남기고 웹은 다페이지 스와이프·버튼 탐색으로 정보 밀도 확장.</p>
             </div>
             <div class="arch-card olive">
-              <h3>📝 아카이브 검증 및 성찰 요약</h3>
-              <p>초안에서 AI가 「후나야 비요리(2017 신축 복합시설)」를 기존 가옥 개조로 혼동하거나 유사 도메인(<code>inewan.com</code>)을 연결한 오류를 1차 사이트 확인으로 바로잡았고, 지방 소도시의 <b>점심휴게(12~13시)·수/목 교차휴무·배차 간격(40~60분)·현금 전용 결제</b> 등 현장 변수를 교차 점검해 현실 동선과 <code>Plan B</code>를 보완했습니다.</p>
+              <h3>Step 3 · 건축 도면 인터랙티브 심화 프롬프트</h3>
+              <p><b>지시 핵심:</b> “후나야 단면 모식도를 층별 클릭/호버 하이라이트(자재·수치)로 고도화하고, ‘오모야↔도로↔후나야’ 횡단 배치도·교마치야 비교 도면·이네만 만곡 지도·원형 vs 현대 개조 탭을 구현하라.”<br/><b>의도:</b> 텍스트 설명을 직관적 건축 다이어그램과 상호작용 학습 카드로 전환.</p>
+            </div>
+            <div class="arch-card">
+              <h3>Step 4 · 1차 출처·현실 영업시간·오류 교차 검증 프롬프트</h3>
+              <p><b>지시 핵심:</b> “AI 초안 정보의 진위를 일본 공식 사이트로 확인하고 출처(실물 브로셔 사진 URL 포함)를 명확히 표기하며, 실제 영업시간과 휴무일 기준으로 동선을 검증하라.”<br/><b>의도:</b> 할루시네이션을 제거하고 실제로 실행 가능한 여행 일정 및 신뢰할 수 있는 레퍼런스 완성.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02. AI USAGE LOG -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>02. AI 활용 내역 (목적별 적용 · 오류 교차 검증 포함)</h2>
+            <span class="tag-sepia">조사 · 번역 · 시각 도판 · 동선/검증</span>
+          </div>
+          <div class="two-col-desktop">
+            <div class="arch-card teal">
+              <h3>🔎 조사 · 번역 · 현지 회화 작성</h3>
+              <p><b>• 자료 조사 및 교차 확인:</b> 일본 문화청(2005.07.22 중전건지구 지정, 약 310.2ha), 이네초 행정청(약 230채), 단고카이리쿠 교통 노선버스·유람선 시각, 주요 스팟 영업시간·정기휴무일(고요마루 11시 오픈/수휴무, 무카이 주조 12~13시 휴게/목휴무, INE CAFE 수휴무) 조사·검증.<br/>
+              <b>• 일본어 번역 및 회화:</b> 이네초 관광협회(<code>ine-kankou.jp</code>) 방문 매너 원문을 한국어/일본어 병기 5원칙으로 정리하고, 버스 승강장·막차·외관 촬영 허가 질문 일본어 4종 작성.</p>
+            </div>
+            <div class="arch-card">
+              <h3>🎨 이미지·도면 생성 &amp; 동선·오류 교정</h3>
+              <p><b>• 시각 콘텐츠 제작:</b> 웹 오프라인 내장용 빈티지 일러스트 3종([Fig 1]~[Fig 3]) 생성 및 후나야 단면·오모야 횡단·교마치야 비교·이네만 C자 지도·예산 도넛 SVG 6종 코드 구현.<br/>
+              <b>• 동선 최적화 &amp; 오류 수정:</b> 135만 원 세부 단가표·환율 계산기·4박 5일 시간표 구축 과정에서 <code>후나야 비요리(2017 신축 복합시설)</code> 성격 혼동, 관광협회 도메인 오기(<code>inewan.com</code>→<code>ine-kankou.jp</code>), DAY 3 09시/11시 오픈 충돌을 직접 찾아 수정.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03. PRODUCTION TOOLS -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>03. 제작 도구 (소프트웨어 · 라이브러리 · 검증 환경)</h2>
+            <span class="tag-teal">설계 · 빌드 · 인쇄 · 배포 스택</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="budget-table">
+              <thead>
+                <tr>
+                  <th>분류</th>
+                  <th>사용 도구 및 기술</th>
+                  <th>구체적 활용 역할</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>AI · 검색</td>
+                  <td>생성형 AI 에이전트 · 이미지 생성 모델 · 웹 검색</td>
+                  <td>건축 자료 구조화, 한·일 번역, 코드/SVG 설계, [Fig 1]~[Fig 3] 일러스트 생성, 일본어 1차 공식 사이트 실시간 팩트 체크</td>
+                </tr>
+                <tr>
+                  <td>빌드 · QR · PPT</td>
+                  <td>Python 3.11 · Pillow · qrcode · python-pptx</td>
+                  <td>이미지 WebP 경량 Base64 인코딩, H등급 고해상도 QR 3종(투명·흰배경·슬라이드 배지) 및 9슬라이드 16:9 발표용 PPTX 생성</td>
+                </tr>
+                <tr>
+                  <td>웹 아카이브</td>
+                  <td>HTML5 · CSS3 · Vanilla JavaScript · 인라인 SVG</td>
+                  <td>외부 서버 의존 없는 오프라인 단일 <code>index.html</code>(6페이지 스와이프·탭 전환·만곡 지도·환율 계산기·준비물 체크리스트 저장)</td>
+                </tr>
+                <tr>
+                  <td>인쇄 · 호스팅 · 검증</td>
+                  <td>트라이폴드 디자인 편집기 · GitHub Pages · Chrome CDP</td>
+                  <td>실물 3단 리플릿 시안 편집, 고정 HTTPS 정적 호스팅 배포, 헤드리스 Chrome 모바일(412px)·데스크톱(1320px) 자동 레이아웃 검증</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 04. REFLECTION -->
+        <article class="article-block">
+          <div class="article-title-bar">
+            <h2>04. 성찰 (제작 과정과 AI 활용에서 배운 점 · 한계)</h2>
+            <span class="tag-sepia">시너지와 한계 회고</span>
+          </div>
+          <div class="two-col-desktop">
+            <div class="arch-card olive">
+              <h3>🌱 AI 활용을 통해 배운 점 (시너지)</h3>
+              <p><b>① 건축 관점의 입체적 시각화:</b> 일본어 1차 자료 조사부터 후나야 수직 단면·오모야 횡단 배치·교토 교마치야 대비 도면까지 코드 기반 SVG로 정교하게 시각화하여 텍스트 중심 브로셔의 한계를 넘을 수 있었습니다.<br/>
+              <b>② 종이와 웹의 역할 분담 설계:</b> 실물 인쇄 브로셔에는 시각적 첫인상과 QR코드만 간결히 배치하고, 모바일 웹에는 오프라인 지도·영업시간표·실시간 환율 계산기·출처 색인을 담아 현장성과 가독성을 동시에 살렸습니다.</p>
+            </div>
+            <div class="arch-card">
+              <h3>⚠️ 체감한 AI의 한계와 느낀 점</h3>
+              <p><b>① 그럴듯한 혼동(할루시네이션) 위험:</b> AI는 「후나야 비요리(2017 신축)」를 기존 후나야 개조 사례로 뭉뚱그리거나 유사 URL(<code>inewan.com</code>)을 연결하는 오류를 보였으며, 일본어 공식 홈페이지 대조 없이는 틀린 정보를 그대로 전달할 수 있음을 깨달았습니다.<br/>
+              <b>② 소도시 현장 변수의 복잡성:</b> 이네초 같은 지방 어촌은 긴 버스 배차(40~60분), 주조 점심휴게(12~13시), 요일별 교차 휴무(화·수·목), 현금 전용 결제 등 세밀한 제약이 많아 <b>AI 결과물을 바탕으로 사람이 직접 타임라인 순서와 Plan B를 재설계</b>해야 현실적인 여행이 가능했습니다.</p>
             </div>
           </div>
         </article>
 
         <div class="page-turn-bar">
-          <button type="button" class="turn-btn prev" onclick="prevPage()">← ④ 예산 배분 상세표로</button>
+          <button type="button" class="turn-btn prev" onclick="prevPage()">← ⑤ 실용툴·에티켓·출처로</button>
           <button type="button" class="turn-btn" onclick="goToPage(1)">↺ ① 처음 표지로 돌아가기</button>
         </div>
       </div>
@@ -2632,8 +2750,8 @@
 
   </main>
 
-  <!-- 5-Chapter Sticky Navigation Dock -->
-  <nav class="tab-dock" aria-label="브로셔 5단계 페이지 이동">
+  <!-- 6-Chapter Sticky Navigation Dock -->
+  <nav class="tab-dock" aria-label="브로셔 6단계 페이지 이동">
     <div class="tab-dock-inner">
       <button type="button" class="tab-link active" data-go="1" onclick="goToPage(1)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -2645,15 +2763,19 @@
       </button>
       <button type="button" class="tab-link" data-go="3" onclick="goToPage(3)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-        <span>3.탐방일정</span>
+        <span>3.일정</span>
       </button>
       <button type="button" class="tab-link" data-go="4" onclick="goToPage(4)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h6M12 7v10"/></svg>
-        <span>4.예산배분</span>
+        <span>4.예산</span>
       </button>
       <button type="button" class="tab-link" data-go="5" onclick="goToPage(5)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
         <span>5.실용·출처</span>
+      </button>
+      <button type="button" class="tab-link" data-go="6" onclick="goToPage(6)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        <span>6.제작·성찰</span>
       </button>
     </div>
   </nav>
